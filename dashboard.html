@@ -239,6 +239,7 @@
   <script>
     ViewTabs.mount(document.getElementById('viewTabs'), { active: 'dashboard' });
     PriorityTrello.initIframePage(function (t) {
+      ViewTabs.rememberView(t, 'dashboard');
       DashboardUI.mount(document.getElementById('dashboardMount'), t);
     });
   </script>

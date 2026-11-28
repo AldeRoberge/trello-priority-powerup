@@ -212,6 +212,7 @@
   <script>
     ViewTabs.mount(document.getElementById('viewTabs'), { active: 'mindmap' });
     PriorityTrello.initIframePage(function (t) {
+      ViewTabs.rememberView(t, 'mindmap');
       MindmapUI.mount(document.getElementById('mindmapMount'), t);
     });
   </script>

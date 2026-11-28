@@ -214,6 +214,7 @@
   <script>
     ViewTabs.mount(document.getElementById('viewTabs'), { active: 'table' });
     PriorityTrello.initIframePage(function (t) {
+      ViewTabs.rememberView(t, 'table');
       TableUI.mount(document.getElementById('tableMount'), t);
       ViewTabs.highlightFromUrl(function (id) { return 'tr[data-id="' + id + '"]'; });
     });

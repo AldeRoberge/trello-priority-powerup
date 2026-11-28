@@ -210,6 +210,7 @@
   <script>
     ViewTabs.mount(document.getElementById('viewTabs'), { active: 'kanban' });
     PriorityTrello.initIframePage(function (t) {
+      ViewTabs.rememberView(t, 'kanban');
       KanbanUI.mount(document.getElementById('kanbanMount'), t);
     });
   </script>

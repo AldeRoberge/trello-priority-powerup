@@ -31,6 +31,19 @@
   /** The open task (card): the first tab on the task page only, not a view. */
   var TASK = { key: 'task', label: 'Tâche', icon: 'checkbox', page: './popup.html' };
 
+  var LAST_VIEW_KEY = 'trello-cerveau:lastView:';
+
+  function lastView(boardId) {
+    if (!boardId) return null;
+    try { return global.localStorage.getItem(LAST_VIEW_KEY + boardId); } catch (e) { return null; }
+  }
+
+  function rememberView(t, view) {
+    t.board('id').then(function (board) {
+      if (board && board.id) global.localStorage.setItem(LAST_VIEW_KEY + board.id, view);
+    }).catch(function () { /* board or storage unavailable */ });
+  }
+
   /** URL of a sibling page carrying over the current search + hash (pure; used by tests). */
   function hrefFor(page, loc) {
     var u = new URL(page, loc.href);
@@ -301,6 +314,8 @@
   }
 
   global.ViewTabs = {
+    lastView: lastView,
+    rememberView: rememberView,
     mount: mount,
     hrefFor: hrefFor,
     hrefForCard: hrefForCard,

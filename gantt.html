@@ -222,6 +222,7 @@
   <script>
     ViewTabs.mount(document.getElementById('viewTabs'), { active: 'gantt' });
     PriorityTrello.initIframePage(function (t) {
+      ViewTabs.rememberView(t, 'gantt');
       if (window.TpDebug && typeof TpDebug.configureFromProfile === 'function') {
         TpDebug.configureFromProfile(t).then(function (on) {
           if (on) TpDebug.log('gantt', 'page.init');

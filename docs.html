@@ -229,6 +229,7 @@
     ViewTabs.mount(document.getElementById('viewTabs'), { active: 'docs' });
     CommandPalette.attach({});
     PriorityTrello.initIframePage(function (t) {
+      if (!document.documentElement.classList.contains('is-embed')) ViewTabs.rememberView(t, 'docs');
       DocsUI.mount(document.getElementById('docsMount'), t);
     });
   </script>
