@@ -1088,22 +1088,20 @@ check(
 check(
   'withDueDateDisplay duePast when dueTime already passed today',
   (function () {
-    var now = new Date();
-    var y = now.getFullYear();
-    var m = String(now.getMonth() + 1);
-    if (m.length < 2) m = '0' + m;
-    var day = String(now.getDate());
-    if (day.length < 2) day = '0' + day;
-    var past = new Date(now.getTime() - 90 * 60000);
-    var hh = String(past.getHours());
-    if (hh.length < 2) hh = '0' + hh;
-    var mm = String(past.getMinutes());
-    if (mm.length < 2) mm = '0' + mm;
-    var display = PU.withDueDateDisplay(
-      { label: 'Urgente', tierI: 1 },
-      { dueDate: y + '-' + m + '-' + day, dueTime: hh + ':' + mm }
-    );
-    return display && display.duePast === true;
+    sandbox.Date = class extends Date {
+      constructor(...args) {
+        super(...(args.length ? args : [nowAfternoon.getTime()]));
+      }
+    };
+    try {
+      var display = PU.withDueDateDisplay(
+        { label: 'Urgente', tierI: 1 },
+        { dueDate: '2026-07-13', dueTime: '12:30' }
+      );
+      return display && display.duePast === true;
+    } finally {
+      delete sandbox.Date;
+    }
   })()
 );
 check(
