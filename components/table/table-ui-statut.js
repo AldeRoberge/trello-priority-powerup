@@ -92,6 +92,40 @@
       if (M.state.sorts.length) rows = S.TM().sortRowsMulti(rows, M.state.sorts, { lists: M.state.lists });
       return rows;
     };
+    M.exportCsv = async function exportCsv() {
+      var model = S.TM();
+      var columns = M.shownColumns();
+      function csvLine(fields) {
+        return fields.map(function (value) { return '"' + value.replace(/"/g, '""') + '"'; }).join(';');
+      }
+      var lines = [csvLine(columns.map(function (key) { return model.COLUMNS[key].header; }))];
+      var rowsById = new Map(M.state.rows.map(function (row) { return [row.id, row]; }));
+      M.state.order.forEach(function (id) {
+        var row = rowsById.get(id);
+        if (!row) return;
+        lines.push(csvLine(columns.map(function (key) { return model.cellText(row, key); })));
+        if (M.state.expanded[id]) {
+          model.subtaskRows(row).forEach(function (sub) {
+            lines.push(csvLine(columns.map(function (key) { return model.cellText(sub, key); })));
+          });
+        }
+      });
+      var name;
+      try {
+        var context = M.t.getContext ? M.t.getContext() : {};
+        var list = M.listById(context.list);
+        var board = list ? null : await M.t.board('name');
+        name = list ? list.name : board && board.name;
+      } catch (err) { /* Use the fallback when the context is unavailable. */ }
+      var filename = (name || '').replace(/[<>:"/\\|?*\x00-\x1f]/g, '-').trim().replace(/\.+$/, '');
+      var blob = new global.Blob(['\uFEFF', lines.join('\r\n'), '\r\n'], { type: 'text/csv;charset=utf-8' });
+      var url = global.URL.createObjectURL(blob);
+      var link = S.h('a', { href: url, download: (filename || 'Table') + '.csv', hidden: true });
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { global.URL.revokeObjectURL(url); }, 1000);
+    };
     M.canReorder = function canReorder() {
       return !M.state.sorts.length && !M.state.filter;
     };
@@ -228,6 +262,7 @@
         kids.push(S.btn('activity', 'Activités', { title: 'Qui a fait quoi, dans Trello et dans le Sheet', onclick: function () { M.openDrawer('activities'); } }));
       }
       if (connected) kids.push(S.btn('refresh-dot', 'Synchroniser', { title: 'Forcer une synchronisation Trello ⇄ Sheet', onclick: M.syncNow }));
+      kids.push(S.btn('file-export', 'Exporter en CSV', { onclick: M.exportCsv }));
       kids.push(
         S.btn(connected ? 'brand-google-drive' : 'plug-connected', null, {
           title: connected ? 'Afficher dans Google Sheet' : 'Connecter Google Sheets',
