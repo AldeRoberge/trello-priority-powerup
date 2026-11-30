@@ -55,6 +55,8 @@
 
     var badge = document.createElement('div');
     badge.className = 'heat-badge';
+    badge.setAttribute('role', 'status');
+    badge.setAttribute('tabindex', '0');
 
     var bnum = document.createElement('div');
     bnum.className = 'heat-badge-num';
@@ -314,6 +316,10 @@
       dot.style.setProperty('--heat-tier-dot-size', heatTierDotSizePx(d).toFixed(2) + 'px');
       dot.style.background = v.seg;
       currentBadgeTierLabel = nextLabel;
+      badge.setAttribute(
+        'aria-label',
+        'Priorité : ' + formatScore(d.score) + ' sur 10, niveau ' + nextLabel
+      );
       badge.style.setProperty('--heat-fill', v.fill);
       badge.style.setProperty('--heat-text', v.text);
       panel.style.setProperty('--heat-text', v.text);

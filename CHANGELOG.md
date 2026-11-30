@@ -3,6 +3,9 @@
 Les plus récentes en premier. Une section par jour : `## AAAA-MM-JJ`, puis une puce par nouveauté visible pour l'utilisateur.
 Le script `scripts/stamp-build.js` lit ce fichier au déploiement, et l'assistant s'en sert pour répondre à « quelle version ? » et « quoi de neuf ? ».
 
+## 2026-11-30
+- Accessibilité : le badge de priorité d’une carte peut recevoir le focus au clavier, et les lecteurs d’écran annoncent sa note et son niveau.
+
 ## 2026-11-21
 - Tableaux des notes et des documents : barre au-dessus du tableau (lignes, colonnes, déplacer, trier, couleurs de fond et de texte, formats, mise en forme conditionnelle, formules, Σ), sélection de plusieurs cellules, largeur des colonnes à la souris, collage depuis Sheets ou Excel, import / export CSV et vue Feuille plein écran.
 - Masquer les terminées marche pareil partout (Tableau, Kanban, Mindmap) : une carte cochée ou à 100 % est masquée, pas seulement celles d’une liste Terminé.
