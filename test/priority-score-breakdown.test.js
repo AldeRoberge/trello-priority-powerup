@@ -40,6 +40,33 @@ describe('PriorityUI score breakdown (?)', () => {
     }
   });
 
+  it('tier line shows the inputs, the computed score and the resulting tier', () => {
+    const inputs = { impact: 7, ease: 4, empressement: 'bientot' };
+    const result = calcBaseline(inputs);
+    const display = PriorityUI.resolveDisplay(result, inputs);
+    assert.equal(
+      PriorityUI.format.priorityWhy(result, display, inputs).text,
+      'Urgence : Bientôt · Impact : 7/10 · Facilité : 4/10 · Score : 6.6/10 · Palier : Prioritaire'
+    );
+  });
+
+  it('tier line keeps the urgency level with the Eisenhower formula', () => {
+    const inputs = { impact: 8, ease: 2.5, empressement: 4 };
+    const result = PriorityUI.calc.eisenhower(inputs);
+    const why = PriorityUI.format.priorityWhy(result, PriorityUI.resolveDisplay(result, inputs), inputs);
+    assert.match(why.text, /^Urgence : Au plus vite · Impact : 8\/10 · Facilité : 2\.5\/10 /);
+    assert.ok(why.text.endsWith('Palier : ' + PriorityUI.tierFor(result.score).label));
+  });
+
+  it('tier line says the card is inutile when every input is at zero', () => {
+    const inputs = { impact: 0, ease: 0, empressement: 0 };
+    const result = calcBaseline(inputs);
+    const display = PriorityUI.resolveDisplay(result, inputs);
+    const why = PriorityUI.format.priorityWhy(result, display, inputs);
+    assert.equal(display.inutile, true);
+    assert.ok(why.text.endsWith('Score : 0.0/10 · Palier : ' + display.label));
+  });
+
   it('baseline tooltip uses a plain formula and signed contributions (no Échéance/Empressement)', () => {
     const result = calcBaseline({ impact: 2, ease: 3, empressement: 0 });
     const breakdown = scoreBreakdown('baseline', result);

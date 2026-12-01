@@ -215,6 +215,7 @@
   function formatDurationFr() { return S.formatDurationFr.apply(this, arguments); }
   function formatEisenhower() { return S.formatEisenhower.apply(this, arguments); }
   function formatRecurrenceLabelFr() { return S.formatRecurrenceLabelFr.apply(this, arguments); }
+  function formatPriorityWhy() { return S.formatPriorityWhy.apply(this, arguments); }
   function formatScoreBreakdown() { return S.formatScoreBreakdown.apply(this, arguments); }
   function formatValueEffort() { return S.formatValueEffort.apply(this, arguments); }
   function formatWSJF() { return S.formatWSJF.apply(this, arguments); }
@@ -505,7 +506,7 @@
       syncStateFromFields();
       var result = calcFn(state);
       var display = resolveDisplay(result, state);
-      if (heat) heat.paint(result, display);
+      if (heat) heat.paint(result, display, state);
       return display;
     }
 
@@ -787,7 +788,8 @@
       wsjf: formatWSJF,
       valueEffort: formatValueEffort,
       threeD: formatBaseline,
-      scoreBreakdown: formatScoreBreakdown
+      scoreBreakdown: formatScoreBreakdown,
+      priorityWhy: formatPriorityWhy
     },
     override: {
       baseline: overrideBaseline,

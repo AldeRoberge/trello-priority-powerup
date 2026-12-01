@@ -29,6 +29,7 @@
   function createHelpLevelDot() { return S.createHelpLevelDot.apply(this, arguments); }
   function dimensionQuestion() { return S.dimensionQuestion.apply(this, arguments); }
   function effectiveImpact() { return S.effectiveImpact.apply(this, arguments); }
+  function empressementOptionByIndex() { return S.empressementOptionByIndex.apply(this, arguments); }
   function empressementIndex() { return S.empressementIndex.apply(this, arguments); }
   function escapeHtml() { return S.escapeHtml.apply(this, arguments); }
   function isEisenhowerImportant() { return S.isEisenhowerImportant.apply(this, arguments); }
@@ -426,6 +427,21 @@
   function formatScoreBreakdown(formulaKey, result) {
     var fn = SCORE_BREAKDOWNS[formulaKey] || formatBaselineBreakdown;
     return fn(result);
+  }
+
+  /** Why the card has its tier: current values, score and tier. « Urgence » is the Empressement level. */
+  function formatPriorityWhy(result, display, inputs) {
+    if (!result || !result.terms || !display) return null;
+    var t = result.terms;
+    var items = [
+      { label: 'Urgence', value: empressementOptionByIndex(empressementIndex(inputs)).label },
+      { label: 'Impact', value: formatSliderLevel(t.I) + '/10' },
+      { label: 'Facilité', value: formatSliderLevel(t.F) + '/10' },
+      { label: 'Score', value: formatScore(display.score) + '/10' },
+      { label: 'Palier', value: display.inutile ? display.label : result.tier.label }
+    ];
+    var text = items.map(function (item) { return item.label + ' : ' + item.value; }).join(' · ');
+    return { items: items, text: text };
   }
 
   /** New signature: impact/ease (0–10) + empressement (0–4). No urgency input. */
@@ -1438,6 +1454,7 @@
   S.formatEisenhower = formatEisenhower;
   S.formatEisenhowerBreakdown = formatEisenhowerBreakdown;
   S.formatScore = formatScore;
+  S.formatPriorityWhy = formatPriorityWhy;
   S.formatScoreBreakdown = formatScoreBreakdown;
   S.formatSignedPoints = formatSignedPoints;
   S.formatSliderLevel = formatSliderLevel;

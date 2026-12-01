@@ -1099,7 +1099,7 @@ var S = (global.PriorityUIParts = global.PriorityUIParts || {});
           display,
           state.priorityEnabled !== false
         );
-        if (heat) heat.paint(result, display);
+        if (heat) heat.paint(result, display, state);
         if (calcGraph) calcGraph.paint(result, state, display);
       } catch (err) {
         console.error('PriorityUI.mountVariant repaint failed', { id: variantId, error: err });

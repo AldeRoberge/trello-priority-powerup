@@ -30,6 +30,7 @@
   function createCollapsibleEnableChrome() { return S.createCollapsibleEnableChrome.apply(this, arguments); }
   function createResponsiveTierLabelGroup() { return S.createResponsiveTierLabelGroup.apply(this, arguments); }
   function flashHeatTextEnter() { return S.flashHeatTextEnter.apply(this, arguments); }
+  function formatPriorityWhy() { return S.formatPriorityWhy.apply(this, arguments); }
   function formatScore() { return S.formatScore.apply(this, arguments); }
   function formatScoreBreakdown() { return S.formatScoreBreakdown.apply(this, arguments); }
   function formatTierDescriptionTooltip() { return S.formatTierDescriptionTooltip.apply(this, arguments); }
@@ -175,6 +176,11 @@
     heatHead.appendChild(tierDesc);
     panel.appendChild(heatHead);
 
+    var why = document.createElement('div');
+    why.className = 'heat-why';
+    why.hidden = true;
+    panel.appendChild(why);
+
     var segsWrap = document.createElement('div');
     segsWrap.className = 'heat-segs';
     var segs = [];
@@ -288,8 +294,20 @@
       repositionScoreTooltipIfVisible();
     }
 
-    function paint(result, display) {
-      var d = display || resolveDisplay(result, {});
+    function paintWhy(info) {
+      why.hidden = !info;
+      why.replaceChildren();
+      (info ? info.items : []).forEach(function (item) {
+        var entry = document.createElement('span');
+        var value = document.createElement('b');
+        value.textContent = item.value;
+        entry.append(item.label + ' ', value);
+        why.appendChild(entry);
+      });
+    }
+
+    function paint(result, display, inputs) {
+      var d = display || resolveDisplay(result, inputs || {});
       // Heat-badge keeps priority / inutile colors. Blocked crimson is section-scoped (Bloqué).
       var visualSource = d.inutile
         ? { inutile: true, label: INUTILE_LABEL }
@@ -340,6 +358,7 @@
         s.classList.toggle('on', !d.inutile && d.tierI != null && +s.dataset.i === d.tierI);
       });
       updateScoreTooltip(result, d);
+      paintWhy(formatPriorityWhy(result, d, inputs));
       // Refresh label strings in the current short/long mode; mode flips are debounced.
       badgeLabelResponsive.refresh();
       segLabelResponsive.refresh();

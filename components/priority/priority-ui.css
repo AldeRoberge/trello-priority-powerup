@@ -8555,16 +8555,6 @@ body.help-modal-open {
   }
 }
 
-.heat-top {
-  margin-bottom: 10px;
-}
-
-.heat-top-label {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
 .heat-badge-num {
   display: flex;
   align-items: center;
@@ -8909,6 +8899,11 @@ html[data-color-mode="dark"] .heat-score-tooltip {
     animation: none !important;
   }
 }
+
+.heat-panel > .heat-head:has(+ .heat-why) { margin-bottom: 6px; }
+.heat-why { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 10px; font-size: 12px; line-height: 1.4; color: var(--text-secondary, #5e6c84); }
+.heat-why[hidden] { display: none; }
+.heat-why b { font-weight: 600; color: var(--text-primary, #172b4d); }
 
 .heat-tier-desc-subtitle {
   display: block;
