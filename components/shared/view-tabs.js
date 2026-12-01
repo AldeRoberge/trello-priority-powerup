@@ -70,6 +70,33 @@
     return b;
   }
 
+  /** Keep the current light / dark mode for the page we are about to open. */
+  function keepColorMode() {
+    try {
+      var mode = document.documentElement.getAttribute('data-color-mode');
+      var key =
+        (global.PriorityTrello && global.PriorityTrello.COLOR_MODE_STORAGE_KEY) ||
+        'trello-priority-powerup/color-mode';
+      if ((mode === 'dark' || mode === 'light') && global.localStorage) {
+        global.localStorage.setItem(key, mode);
+      }
+    } catch (err) {
+      /* storage unavailable */
+    }
+  }
+
+  /** Leave for another view, like a click on its tab. False when it is unknown or already on screen. */
+  function go(key) {
+    var view = VIEWS.filter(function (v) { return v.key === key; })[0];
+    if (!view || !global.location) return false;
+    var here = String(global.location.pathname || '').split('/').pop().replace(/\.html$/, '');
+    if (here === view.page.slice(2, -'.html'.length)) return false;
+    keepColorMode();
+    var isolated = key === 'docs' ? isolationDocsHref() : '';
+    global.location.assign(isolated || hrefFor(view.page, global.location));
+    return true;
+  }
+
   function mount(container, opts) {
     if (!container) return null;
     var active = (opts && opts.active) || '';
@@ -99,17 +126,7 @@
         if (v.key === active) return e.preventDefault();
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
         e.preventDefault();
-        try {
-          var mode = document.documentElement.getAttribute('data-color-mode');
-          var key =
-            (global.PriorityTrello && global.PriorityTrello.COLOR_MODE_STORAGE_KEY) ||
-            'trello-priority-powerup/color-mode';
-          if ((mode === 'dark' || mode === 'light') && global.localStorage) {
-            global.localStorage.setItem(key, mode);
-          }
-        } catch (err) {
-          /* storage unavailable */
-        }
+        keepColorMode();
         container.classList.add('is-leaving');
         if (v.key === 'docs') {
           var isoHref = isolationDocsHref();
@@ -317,6 +334,7 @@
     lastView: lastView,
     rememberView: rememberView,
     mount: mount,
+    go: go,
     hrefFor: hrefFor,
     hrefForCard: hrefForCard,
     hrefForSubject: hrefForSubject,

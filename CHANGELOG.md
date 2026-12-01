@@ -4,6 +4,7 @@ Les plus récentes en premier. Une section par jour : `## AAAA-MM-JJ`, puis une 
 Le script `scripts/stamp-build.js` lit ce fichier au déploiement, et l'assistant s'en sert pour répondre à « quelle version ? » et « quoi de neuf ? ».
 
 ## 2026-11-30
+- Clavier : G puis une lettre change de vue (T Tableau, G Gantt, K Kanban, M Mindmap, D Dashboard, O Documents) ; un aide-mémoire s’affiche la première fois.
 - Accessibilité : le badge de priorité d’une carte peut recevoir le focus au clavier, et les lecteurs d’écran annoncent sa note et son niveau.
 
 ## 2026-11-21
