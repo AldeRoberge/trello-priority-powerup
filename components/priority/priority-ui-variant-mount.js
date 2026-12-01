@@ -30,6 +30,7 @@
   function createCollapsibleEnableChrome() { return S.createCollapsibleEnableChrome.apply(this, arguments); }
   function createResponsiveTierLabelGroup() { return S.createResponsiveTierLabelGroup.apply(this, arguments); }
   function flashHeatTextEnter() { return S.flashHeatTextEnter.apply(this, arguments); }
+  function formatPriorityAriaLabel() { return S.formatPriorityAriaLabel.apply(this, arguments); }
   function formatPriorityWhy() { return S.formatPriorityWhy.apply(this, arguments); }
   function formatScore() { return S.formatScore.apply(this, arguments); }
   function formatScoreBreakdown() { return S.formatScoreBreakdown.apply(this, arguments); }
@@ -334,10 +335,7 @@
       dot.style.setProperty('--heat-tier-dot-size', heatTierDotSizePx(d).toFixed(2) + 'px');
       dot.style.background = v.seg;
       currentBadgeTierLabel = nextLabel;
-      badge.setAttribute(
-        'aria-label',
-        'Priorité : ' + formatScore(d.score) + ' sur 10, niveau ' + nextLabel
-      );
+      badge.setAttribute('aria-label', formatPriorityAriaLabel(result, d, inputs, nextLabel));
       badge.style.setProperty('--heat-fill', v.fill);
       badge.style.setProperty('--heat-text', v.text);
       panel.style.setProperty('--heat-text', v.text);

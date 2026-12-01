@@ -3,6 +3,9 @@
 Les plus récentes en premier. Une section par jour : `## AAAA-MM-JJ`, puis une puce par nouveauté visible pour l'utilisateur.
 Le script `scripts/stamp-build.js` lit ce fichier au déploiement, et l'assistant s'en sert pour répondre à « quelle version ? » et « quoi de neuf ? ».
 
+## 2026-12-01
+- Accessibilité : les lecteurs d’écran annoncent aussi l’urgence, l’impact et la facilité sur le badge de priorité d’une carte et sur celui de l’assistant.
+
 ## 2026-11-30
 - Priorité : sous le badge d’une carte, une ligne montre l’urgence, l’impact, la facilité, le score et le palier qui en résulte.
 - Clavier : G puis une lettre change de vue (T Tableau, G Gantt, K Kanban, M Mindmap, D Dashboard, O Documents) ; un aide-mémoire s’affiche la première fois.

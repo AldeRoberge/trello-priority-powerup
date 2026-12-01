@@ -444,6 +444,16 @@
     return { items: items, text: text };
   }
 
+  /** Screen-reader label of the priority badge: score, the tier it shows, then urgency, impact and ease. */
+  function formatPriorityAriaLabel(result, display, inputs, tierLabel) {
+    var text = 'Priorité : ' + formatScore(display.score) + ' sur 10, niveau ' + tierLabel;
+    var why = formatPriorityWhy(result, display, inputs);
+    (why ? why.items.slice(0, 3) : []).forEach(function (item) {
+      text += ', ' + item.label.toLowerCase() + ' : ' + item.value.replace('/10', ' sur 10');
+    });
+    return text;
+  }
+
   /** New signature: impact/ease (0–10) + empressement (0–4). No urgency input. */
   function baselineScore(impact, ease, empressement, extra) {
     var inputs = Object.assign(
@@ -1454,6 +1464,7 @@
   S.formatEisenhower = formatEisenhower;
   S.formatEisenhowerBreakdown = formatEisenhowerBreakdown;
   S.formatScore = formatScore;
+  S.formatPriorityAriaLabel = formatPriorityAriaLabel;
   S.formatPriorityWhy = formatPriorityWhy;
   S.formatScoreBreakdown = formatScoreBreakdown;
   S.formatSignedPoints = formatSignedPoints;

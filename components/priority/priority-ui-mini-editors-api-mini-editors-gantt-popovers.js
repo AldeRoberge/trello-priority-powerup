@@ -215,6 +215,7 @@
   function formatDurationFr() { return S.formatDurationFr.apply(this, arguments); }
   function formatEisenhower() { return S.formatEisenhower.apply(this, arguments); }
   function formatRecurrenceLabelFr() { return S.formatRecurrenceLabelFr.apply(this, arguments); }
+  function formatPriorityAriaLabel() { return S.formatPriorityAriaLabel.apply(this, arguments); }
   function formatPriorityWhy() { return S.formatPriorityWhy.apply(this, arguments); }
   function formatScoreBreakdown() { return S.formatScoreBreakdown.apply(this, arguments); }
   function formatValueEffort() { return S.formatValueEffort.apply(this, arguments); }
@@ -789,7 +790,8 @@
       valueEffort: formatValueEffort,
       threeD: formatBaseline,
       scoreBreakdown: formatScoreBreakdown,
-      priorityWhy: formatPriorityWhy
+      priorityWhy: formatPriorityWhy,
+      priorityAriaLabel: formatPriorityAriaLabel
     },
     override: {
       baseline: overrideBaseline,

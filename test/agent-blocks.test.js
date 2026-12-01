@@ -350,6 +350,40 @@ describe('AgentBlocks', () => {
     }
   });
 
+  it('labels the priority badge with its tier, urgency, impact and ease', () => {
+    const realCreate = global.document.createElement;
+    const nodes = [];
+    global.document.createElement = function () {
+      const node = {
+        className: '',
+        attrs: {},
+        childNodes: [],
+        setAttribute(name, value) {
+          this.attrs[name] = value;
+        },
+        appendChild(child) {
+          this.childNodes.push(child);
+        }
+      };
+      nodes.push(node);
+      return node;
+    };
+
+    try {
+      AgentBlocks.renderBlock({ type: 'priority', tier: 'Critique', urgency: 4, impact: 3, ease: 2 });
+    } finally {
+      global.document.createElement = realCreate;
+    }
+    const badge = nodes.find((n) => n.className.startsWith('agent-block-priority-badge '));
+    const word = global.PriorityUI.wordFor;
+    assert.equal(badge.attrs.role, 'img');
+    assert.equal(
+      badge.attrs['aria-label'],
+      'Priorité : niveau Critique, urgence : ' + word('urgency', 4) +
+        ', impact : ' + word('impact', 3) + ', facilité : ' + word('ease', 2)
+    );
+  });
+
   it('fillMessageContent drops a {{n}} placeholder with no matching block', () => {
     const bubble = {
       children: [],

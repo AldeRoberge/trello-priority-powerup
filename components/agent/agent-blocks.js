@@ -649,6 +649,15 @@
     card.setAttribute('data-heat', String(heat));
     var badge = el('div', 'agent-block-priority-badge agent-block-priority-badge--heat-' + heat);
     badge.textContent = enabled ? tier : 'Priorité désactivée';
+    if (enabled) {
+      var spoken = ['Priorité : niveau ' + tier];
+      [['urgency', 'urgence'], ['impact', 'impact'], ['ease', 'facilité']].forEach(function (axis) {
+        var value = block[axis[0]];
+        if (value != null) spoken.push(axis[1] + ' : ' + axisWord(axis[0], value));
+      });
+      badge.setAttribute('role', 'img');
+      badge.setAttribute('aria-label', spoken.join(', '));
+    }
     card.appendChild(badge);
     if (enabled && block.matrixLabel) {
       card.appendChild(

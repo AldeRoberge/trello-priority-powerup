@@ -67,6 +67,16 @@ describe('PriorityUI score breakdown (?)', () => {
     assert.ok(why.text.endsWith('Score : 0.0/10 · Palier : ' + display.label));
   });
 
+  it('badge label reads the score, the shown tier, urgency, impact and ease', () => {
+    const inputs = { impact: 7, ease: 4, empressement: 'bientot' };
+    const result = calcBaseline(inputs);
+    const display = PriorityUI.resolveDisplay(result, inputs);
+    assert.equal(
+      PriorityUI.format.priorityAriaLabel(result, display, inputs, 'Prioritaire'),
+      'Priorité : 6.6 sur 10, niveau Prioritaire, urgence : Bientôt, impact : 7 sur 10, facilité : 4 sur 10'
+    );
+  });
+
   it('baseline tooltip uses a plain formula and signed contributions (no Échéance/Empressement)', () => {
     const result = calcBaseline({ impact: 2, ease: 3, empressement: 0 });
     const breakdown = scoreBreakdown('baseline', result);
