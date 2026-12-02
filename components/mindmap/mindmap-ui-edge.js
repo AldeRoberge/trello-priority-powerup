@@ -973,7 +973,7 @@
       var detail = S.h('button', { class: 'mm-x', title: 'Progrès détaillé (sous-tâches)', 'aria-label': 'Progrès détaillé', onclick: function (ev) { M.openFieldEditor(rec, 'progress', ev.currentTarget); } }, [S.icon('adjustments')]);
 
       function fieldBtn(kind, ic, text, extra) {
-        return S.h('button', { class: 'mm-btn mm-btn--small' + (extra || ''), onclick: function (ev) { M.openFieldEditor(rec, kind, ev.currentTarget); } }, [S.icon(ic), text]);
+        return S.h('button', { class: 'mm-btn mm-btn--small' + (extra || ''), title: kind === 'priority' ? 'Maj+P pour modifier la priorité' : null, onclick: function (ev) { M.openFieldEditor(rec, kind, ev.currentTarget); } }, [S.icon(ic), text]);
       }
       var TMod = global.TableModel;
       var urgency = rec.priorityEnabled !== false && rec.priorityLabel

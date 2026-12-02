@@ -324,7 +324,8 @@
           (row.priorityLabel || 'Priorit\u00e9') +
           (row.priorityScore != null
             ? ' \u00b7 ' + Number(row.priorityScore).toFixed(1)
-            : '');
+            : '') +
+          ' \u00b7 Maj+P pour modifier';
         var showFire = S.shouldShowPriorityFire(row);
         var priorityBtn = S.priorityDotEl(
           pTitle,

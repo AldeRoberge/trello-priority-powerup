@@ -809,7 +809,7 @@
         return S.h('span', { class: 'tb-chip tb-chip--u' + (tone == null ? 0 : tone) }, [S.icon('flame'), S.h('span', { text: row.urgency })]);
       }
       if (key === 'priority' && typeof row.priority === 'number') {
-        return S.h('span', { class: 'tb-num-strong', text: S.TM().formatPriority(row.priority) });
+        return S.h('span', { class: 'tb-num-strong', title: 'Maj+P pour modifier la priorité', text: S.TM().formatPriority(row.priority) });
       }
       if (key === 'due' && row.due) {
         var overdue = /^\d{4}-\d{2}-\d{2}/.test(row.due) && row.due.slice(0, 10) < M.todayIso() && row.statutKey !== 'completed' && row.statutKey !== 'canceled';

@@ -491,7 +491,7 @@
         }));
       }
       if (typeof row.priority === 'number') {
-        badges.push(M.chip('kb-chip--prio', 'flag', S.TM().formatPriority(row.priority), 'Priorité' + (row.tier ? ' · ' + row.tier : ''), function (e) {
+        badges.push(M.chip('kb-chip--prio', 'flag', S.TM().formatPriority(row.priority), 'Priorité' + (row.tier ? ' · ' + row.tier : '') + ' · Maj+P pour modifier', function (e) {
           e.stopPropagation();
           M.openEditor(row, 'priority', e.currentTarget);
         }));

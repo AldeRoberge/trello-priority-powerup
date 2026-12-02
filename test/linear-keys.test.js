@@ -29,6 +29,8 @@ test('other keys and modifier combinations are not shortcuts', () => {
   assert.equal(LK.actionFor({ key: 's', ctrlKey: true }), null);
   assert.equal(LK.actionFor({ key: 'c', metaKey: true }), null);
   assert.equal(LK.actionFor({ key: 'd', shiftKey: true }), null);
+  assert.equal(LK.actionFor({ key: 'P', shiftKey: true }), 'priority');
+  assert.equal(LK.actionFor({ key: 'P', shiftKey: true, ctrlKey: true }), null);
   assert.equal(LK.actionFor({ key: 'p', altKey: true }), null);
   assert.equal(LK.actionFor(null), null);
 });

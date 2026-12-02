@@ -16,6 +16,7 @@
  *     setStatus(row, list),            // apply a status change (view moves the card)
  *     setUrgency(row, urgencyId),      // apply an urgency change
  *     openDue(row, anchor),
+ *     openPriority(row, anchor),       // optional: defaults to CardFields.open('priority')
  *     newCard(),
  *   }) -> detach()
  */
@@ -27,7 +28,9 @@
 
   /** Which action a key triggers (pure; null when the key is not a shortcut or a modifier is held). */
   function actionFor(e) {
-    if (!e || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return null;
+    if (!e || e.ctrlKey || e.metaKey || e.altKey) return null;
+    // Maj+P opens the full priority editor (P alone is the quick urgency picker).
+    if (e.shiftKey) return String(e.key || '').toLowerCase() === 'p' ? 'priority' : null;
     return { s: 'status', p: 'urgency', d: 'due', c: 'new' }[String(e.key || '').toLowerCase()] || null;
   }
 
@@ -72,6 +75,11 @@
       if (!tg) return;
       e.preventDefault();
       if (action === 'due') return o.openDue(tg.row, tg.anchor);
+      if (action === 'priority') {
+        if (typeof o.openPriority === 'function') return o.openPriority(tg.row, tg.anchor);
+        if (global.CardFields) global.CardFields.open('priority', { t: o.t, cardId: tg.row.id, cardName: tg.row.name, anchor: tg.anchor });
+        return;
+      }
       if (!global.LinearPick) return;
       if (action === 'status') {
         var TM = global.TableModel;
