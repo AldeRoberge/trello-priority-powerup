@@ -8644,11 +8644,10 @@ body.help-modal-open {
 
 .heat-score-info {
   margin: 0;
-  padding: 0;
-  width: 20px;
+  padding: 0 6px;
   height: 20px;
   border: 1.5px solid currentColor;
-  border-radius: 50%;
+  border-radius: 10px;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -8835,8 +8834,8 @@ body.help-modal-open {
   color: var(--text-secondary, #5e6c84);
 }
 
-.heat-score-info-wrap:hover .heat-score-tooltip,
-.heat-score-info-wrap:focus-within .heat-score-tooltip,
+.heat-badge:hover .heat-score-info-wrap:not(.is-dismissed) .heat-score-tooltip,
+.heat-badge:focus-within .heat-score-info-wrap:not(.is-dismissed) .heat-score-tooltip,
 .heat-score-info-wrap.is-open .heat-score-tooltip {
   visibility: visible;
   opacity: 1;

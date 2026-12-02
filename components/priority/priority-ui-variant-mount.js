@@ -83,28 +83,35 @@
     var scoreInfoBtn = document.createElement('button');
     scoreInfoBtn.type = 'button';
     scoreInfoBtn.className = 'heat-score-info';
-    scoreInfoBtn.textContent = '?';
-    scoreInfoBtn.setAttribute('aria-label', 'Comment ce score est calcul\u00e9');
+    scoreInfoBtn.textContent = 'Pourquoi';
     scoreInfoBtn.setAttribute('aria-expanded', 'false');
     scoreInfoBtn.setAttribute('aria-controls', tooltipId);
+    scoreInfoBtn.setAttribute('aria-describedby', tooltipId);
 
     var scoreTooltip = document.createElement('div');
     scoreTooltip.id = tooltipId;
     scoreTooltip.className = 'heat-score-tooltip';
     scoreTooltip.setAttribute('role', 'tooltip');
 
+    var scoreSummary = document.createElement('div');
+    scoreSummary.className = 'heat-score-tooltip-formula';
+    var scoreDetails = document.createElement('div');
+    scoreTooltip.appendChild(scoreSummary);
+    scoreTooltip.appendChild(scoreDetails);
+
     scoreInfoWrap.appendChild(scoreInfoBtn);
     scoreInfoWrap.appendChild(scoreTooltip);
 
     function isScoreTooltipVisible() {
-      return scoreInfoWrap.classList.contains('is-open')
-        || scoreInfoWrap.matches(':hover')
-        || scoreInfoWrap.contains(document.activeElement);
+      return !scoreInfoWrap.hidden && !scoreInfoWrap.classList.contains('is-dismissed')
+        && (scoreInfoWrap.classList.contains('is-open')
+          || badge.matches(':hover')
+          || badge.contains(document.activeElement));
     }
 
     function positionScoreTooltip() {
       var anchor = scoreInfoBtn.getBoundingClientRect();
-      var gap = 6;
+      var gap = 0;
       var margin = 8;
       var tipW = scoreTooltip.offsetWidth;
       var tipH = scoreTooltip.offsetHeight;
@@ -130,30 +137,35 @@
     }
 
     function openScoreTooltip() {
+      scoreInfoWrap.classList.remove('is-dismissed');
       scoreInfoWrap.classList.add('is-open');
       scoreInfoBtn.setAttribute('aria-expanded', 'true');
       positionScoreTooltip();
     }
 
-    function toggleScoreTooltip() {
-      if (scoreInfoWrap.classList.contains('is-open')) closeScoreTooltip();
-      else openScoreTooltip();
+    function dismissScoreTooltip() {
+      closeScoreTooltip();
+      scoreInfoWrap.classList.add('is-dismissed');
     }
 
     scoreInfoBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      toggleScoreTooltip();
+      if (scoreInfoWrap.classList.contains('is-open')) dismissScoreTooltip();
+      else openScoreTooltip();
     });
 
-    scoreInfoBtn.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        closeScoreTooltip();
-        scoreInfoBtn.blur();
-      }
-    });
+    function resetScoreTooltip() {
+      scoreInfoWrap.classList.remove('is-dismissed');
+      repositionScoreTooltipIfVisible();
+    }
 
-    scoreInfoWrap.addEventListener('mouseenter', positionScoreTooltip);
-    scoreInfoWrap.addEventListener('focusin', positionScoreTooltip);
+    badge.addEventListener('mouseenter', resetScoreTooltip);
+    badge.addEventListener('focusin', resetScoreTooltip);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !isScoreTooltipVisible()) return;
+      dismissScoreTooltip();
+      e.stopPropagation();
+    });
 
     window.addEventListener('resize', repositionScoreTooltipIfVisible);
     document.addEventListener('scroll', repositionScoreTooltipIfVisible, true);
@@ -278,20 +290,20 @@
 
     el.appendChild(panel);
 
-    function updateScoreTooltip(result, display) {
-      var hide = !result || !result.terms || !!display.inutile || !!display.blocked;
-      scoreInfoWrap.hidden = hide;
-      if (hide) {
+    function updateScoreTooltip(result, why, tierLabel, display, inputs) {
+      scoreInfoWrap.hidden = !why;
+      if (!why) {
         closeScoreTooltip();
+        scoreSummary.textContent = '';
+        scoreDetails.replaceChildren();
         return;
       }
-      var breakdown = formatScoreBreakdown(formulaKey, result);
-      renderScoreBreakdownTooltip(breakdown, scoreTooltip);
-      scoreInfoBtn.removeAttribute('title');
-      scoreInfoBtn.setAttribute(
-        'aria-label',
-        breakdown.short + '. ' + breakdown.lines.join('. ')
-      );
+      var urgency = S.empressementIndex(inputs) + '/' + S.EMPRESSEMENT_UI_MAX;
+      scoreSummary.textContent = why.items.slice(0, -1).map(function (item) {
+        return item.label + ' : ' + item.value + (item.label === 'Urgence' ? ' (' + urgency + ')' : '');
+      }).concat('Palier : ' + tierLabel).join(' · ');
+      if (display.inutile || display.blocked) scoreDetails.replaceChildren();
+      else renderScoreBreakdownTooltip(formatScoreBreakdown(formulaKey, result), scoreDetails);
       repositionScoreTooltipIfVisible();
     }
 
@@ -355,8 +367,9 @@
       segs.forEach(function (s) {
         s.classList.toggle('on', !d.inutile && d.tierI != null && +s.dataset.i === d.tierI);
       });
-      updateScoreTooltip(result, d);
-      paintWhy(formatPriorityWhy(result, d, inputs));
+      var priorityWhy = formatPriorityWhy(result, d, inputs);
+      updateScoreTooltip(result, priorityWhy, nextLabel, d, inputs);
+      paintWhy(priorityWhy);
       // Refresh label strings in the current short/long mode; mode flips are debounced.
       badgeLabelResponsive.refresh();
       segLabelResponsive.refresh();
