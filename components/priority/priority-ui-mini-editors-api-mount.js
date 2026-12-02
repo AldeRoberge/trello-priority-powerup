@@ -1553,7 +1553,10 @@ var S = (global.PriorityUIParts = global.PriorityUIParts || {});
         try {
           Object.keys(next).forEach(function (key) {
             state[key] = next[key];
-            if (fields[key]) fields[key].setValue(next[key]);
+            if (fields[key]) {
+              cancelSliderAnim();
+              fields[key].setValue(next[key]);
+            }
           });
           if (next.priorityEnabled != null && priorityCollapse) {
             var priorityOpts = { notifyLayout: false };

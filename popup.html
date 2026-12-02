@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./components/shared/effects.css?v=fx-7" />
   <link rel="stylesheet" href="./components/shared/context-menu.css?v=ctx-key-2" />
   <link rel="stylesheet" href="./components/priority/priority-ui.css?v=dim-empty-2" />
+  <link rel="stylesheet" href="./components/priority/priority-presets.css" />
   <link rel="stylesheet" href="./components/completion/completion-tree.css?v=tree-1" />
   <link rel="stylesheet" href="./components/goals/goals-ui.css?v=elev-dark-1" />
   <link rel="stylesheet" href="./components/shared/markdown-dom.css?v=md-1" />
@@ -7384,6 +7385,7 @@
         defaults: initialDefaults,
         focusSection: focusSection,
         dimensions: PriorityTrello.PRIORITY_DIMENSIONS,
+        showPriorityPresets: true,
         experimental: experimentalFlags,
         getBlockedSubtasks: getBlockedSubtasks,
         onBlockedReasonAdded: function (reason) {
@@ -7417,6 +7419,30 @@
           });
         },
       });
+      var priorityBody = variant.card && variant.card.querySelector('.priority-section-body');
+      if (priorityBody) {
+        var presets = document.createElement('div');
+        presets.className = 'priority-presets';
+        [
+          { label: '🔥 Fire drill', empressement: 4, impact: 4, ease: 1 },
+          { label: '⚡ Quick win', empressement: 1, impact: 4, ease: 5 },
+          { label: '📅 Scheduled', empressement: 2, impact: 3, ease: 3 },
+          { label: '💡 Idea', empressement: 0, impact: 2, ease: 4 }
+        ].forEach(function (preset) {
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = preset.label;
+          button.addEventListener('click', function () {
+            variant.setState({
+              empressement: preset.empressement,
+              impact: preset.impact,
+              ease: preset.ease
+            });
+          });
+          presets.appendChild(button);
+        });
+        priorityBody.insertBefore(presets, priorityBody.querySelector('.variant-fields-section'));
+      }
       completeBootStep('priority');
 
       // Build the sections' DOM synchronously in order, but let their Trello data
