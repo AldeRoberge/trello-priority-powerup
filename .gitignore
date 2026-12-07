@@ -9,3 +9,9 @@ test-out.txt
 e2e/.out/
 test-results/
 playwright-report/
+
+# tokenade — per-project cache / scaffold flag / dedup refs
+.tokenade/
+
+# tokenade — legacy per-project embedding model cache (now global)
+.fastembed_cache/
