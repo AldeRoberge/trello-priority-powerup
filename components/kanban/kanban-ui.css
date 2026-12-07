@@ -126,9 +126,9 @@ html[data-color-mode] .tp-page--kanban {
   align-self: stretch;
   display: flex;
   flex-direction: column;
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--tp-surface-subtle);
-  box-shadow: inset 0 0 0 1px var(--tp-border), inset 0 3px 0 var(--kb-accent);
+  box-shadow: inset 0 0 0 1px var(--tp-border);
   transition: box-shadow 0.12s;
 }
 /* Completed / canceled columns fade into the background; full colour returns on hover or while dragging over */
@@ -146,7 +146,7 @@ html[data-color-mode] .tp-page--kanban {
 .kb-card.is-complete:hover,
 .kb-card.is-complete.is-selected { opacity: 1; filter: none; }
 .kb-col.is-over {
-  box-shadow: inset 0 0 0 2px var(--tp-primary), inset 0 3px 0 var(--kb-accent);
+  box-shadow: inset 0 0 0 2px var(--tp-primary);
 }
 /* Column reordering: the header is the drag handle; a bar shows where the column will land */
 .kb-col.is-dragging-col { opacity: 0.4; }
@@ -606,9 +606,9 @@ html[data-color-mode] .tp-page--kanban {
 }
 .kb-colhead { --kb-accent: #626f86; min-width: 0; }
 .kb-colhead-box {
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--tp-surface-subtle);
-  box-shadow: inset 0 0 0 1px var(--tp-border), inset 0 3px 0 var(--kb-accent);
+  box-shadow: inset 0 0 0 1px var(--tp-border);
 }
 .kb-colhead .kb-col-head { padding-top: 10px; padding-bottom: 8px; }
 .kb-colhead .kb-empty { margin: 0 8px 8px; padding: 4px 8px; border: 0; }
