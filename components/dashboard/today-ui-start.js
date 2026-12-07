@@ -460,15 +460,15 @@
       });
     };
     M.buildTasksBody = function buildTasksBody(day) {
-      var s = day.stats;
       var scroll = S.h('div', { class: 'td-scroll' });
       var todayRows = day.planned.map(function (r) { return M.taskRow(r, 'today'); });
       if (M.ui.showDone) day.done.forEach(function (r) { todayRows.push(M.taskRow(r, 'done')); });
       var rows = S.h('div', { class: 'td-rows' }, todayRows);
       if (!todayRows.length) {
         rows.appendChild(S.h('div', { class: 'td-empty' }, [
-          S.icon(s.total ? 'circle-check' : 'sun'),
-          S.h('p', { text: s.total ? 'Tout est fait.' : 'Rien de prévu aujourd’hui.' }),
+          // "Tout est fait." only when nothing is left: no overdue task waiting in its own widget
+          S.icon(day.done.length && !day.overdue.length ? 'circle-check' : 'sun'),
+          S.h('p', { text: day.done.length && !day.overdue.length ? 'Tout est fait.' : 'Rien de prévu aujourd’hui.' }),
           S.h('button', { class: 'db-btn', type: 'button', onclick: function () { M.api.go('orchestrator'); } }, [S.icon('calendar-event'), S.text('Ouvrir l’orchestrateur')]),
         ]));
       }
@@ -1197,7 +1197,7 @@
       }
       if (geoms.tasks) {
         board.appendChild(M.widget('tasks', geoms.tasks, M.buildTasksBody(day), {
-          count: s.open,
+          count: day.planned.length, // the rows this widget lists (overdue ones have their own widget)
           extra: [M.hideDoneButton(s.done)],
         }));
       }
