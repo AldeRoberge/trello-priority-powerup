@@ -26,6 +26,16 @@ describe('KanbanModel', () => {
     { id: 'd', listId: 'l3', pos: 1, name: 'Delta', category: '', statut: 'Terminé', tier: '', desc: '' },
   ];
 
+  it('splits a leading emoji from a list name', () => {
+    assert.deepEqual(KM.splitLeadingEmoji('📦 Backlog'), { emoji: '📦', name: 'Backlog' });
+    assert.deepEqual(KM.splitLeadingEmoji('🧍‍♂️ À faire'), { emoji: '🧍‍♂️', name: 'À faire' });
+    assert.deepEqual(KM.splitLeadingEmoji('👍🏽Fait'), { emoji: '👍🏽', name: 'Fait' });
+    assert.deepEqual(KM.splitLeadingEmoji('En cours'), { emoji: '', name: 'En cours' });
+    assert.deepEqual(KM.splitLeadingEmoji('Sprint 1 📦'), { emoji: '', name: 'Sprint 1 📦' });
+    assert.deepEqual(KM.splitLeadingEmoji('📦'), { emoji: '', name: '📦' });
+    assert.deepEqual(KM.splitLeadingEmoji(''), { emoji: '', name: '' });
+  });
+
   it('makes one column per list in board order, cards sorted by pos', () => {
     const cols = KM.buildColumns(rows, lists);
     assert.deepEqual(cols.map((c) => c.list.id), ['l1', 'l2', 'l3']);

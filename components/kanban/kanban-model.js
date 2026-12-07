@@ -346,7 +346,19 @@
     return true;
   }
 
+  /**
+   * A list named "📦 Backlog" carries its own glyph: split it from the name so the column header shows one
+   * icon (the emoji replaces the status icon) and the name without it. Returns { emoji, name }.
+   */
+  function splitLeadingEmoji(name) {
+    var text = String(name == null ? '' : name);
+    var m = /^((?:\p{Extended_Pictographic}|\p{Regional_Indicator}{2})(?:️|‍\p{Extended_Pictographic}️?|[\u{1F3FB}-\u{1F3FF}])*)\s*([\s\S]*)$/u.exec(text);
+    if (!m || !m[2].trim()) return { emoji: '', name: text };
+    return { emoji: m[1], name: m[2].trim() };
+  }
+
   global.KanbanModel = {
+    splitLeadingEmoji: splitLeadingEmoji,
     matchesSmart: matchesSmart,
     columnInsertIndex: columnInsertIndex,
     reorderLists: reorderLists,
