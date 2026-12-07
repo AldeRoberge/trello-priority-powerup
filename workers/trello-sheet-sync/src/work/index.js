@@ -33,6 +33,8 @@ export function scopedEnv(env, app) {
 
 const FAVICON = '<link rel="icon" type="image/svg+xml" href="/work/assets/icon.svg">';
 
+const GOOGLE_G = '<svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+
 export function signInPage(reason, app = WORK_APP) {
   const messages = {
     not_allowed: 'Ce compte Google n’a pas accès.',
@@ -40,11 +42,29 @@ export function signInPage(reason, app = WORK_APP) {
     unconfigured: 'La connexion Google n’est pas configurée.',
   };
   const title = app.name === 'life' ? 'Life' : 'Work';
-  const note = reason && messages[reason] ? `<p class="n">${escapeHtml(messages[reason])}</p>` : '';
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>${FAVICON}
-<style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#1d2125;color:#dee4ea;font:15px system-ui,sans-serif}
-main{text-align:center}h1{font-size:22px;font-weight:600;margin:0 0 18px}a{display:inline-block;padding:10px 18px;border-radius:8px;background:#e08a4f;color:#1d2125;font-weight:600;text-decoration:none}
-a:hover{filter:brightness(1.08)}.n{color:#f87168;margin:0 0 14px}</style></head><body><main><h1>${title}</h1>${note}<a href="${app.prefix}/api/auth/google">Se connecter avec Google</a></main></body></html>`;
+  const icon = `<svg class="logo" aria-hidden="true" focusable="false" width="144" height="144" viewBox="0 0 144 144"><rect width="144" height="144" rx="32" fill="#161B22"/><path fill="#4DA3FF" d="M67 32C46 32 30 48 30 68c0 9 3.5 16 9 21-1 15 10 25 28 25z"/><path fill="#4DA3FF" d="M77 32c21 0 37 16 37 36 0 9-3.5 16-9 21 1 15-10 25-28 25z"/><g fill="none" stroke="#161B22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M67 58H55c-5 0-9-4-9-9"/><path d="M67 84H52c-5 0-8-3-8-8"/><path d="M77 58h12c5 0 9-4 9-9"/><path d="M77 84h15c5 0 8-3 8-8"/></g></svg>`;
+  const note = reason && messages[reason] ? `<p class="n" role="alert">${escapeHtml(messages[reason])}</p>` : '';
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>${title}</title>${FAVICON.replace('/work/', `${app.prefix}/`)}
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;padding:24px;color:#dee4ea;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+background:radial-gradient(900px 520px at 50% -10%,rgba(77,163,255,.16),transparent 65%),radial-gradient(700px 420px at 50% 115%,rgba(224,138,79,.10),transparent 60%),#16191d}
+main{width:100%;max-width:360px;padding:40px 32px 32px;text-align:center;border-radius:20px;background:rgba(34,39,44,.82);border:1px solid rgba(255,255,255,.07);
+box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 60px -12px rgba(0,0,0,.55);backdrop-filter:blur(8px);animation:in .35s ease-out both}
+.logo{display:block;width:64px;height:64px;margin:0 auto 20px;border-radius:16px;box-shadow:0 8px 24px -6px rgba(77,163,255,.35)}
+h1{font-size:26px;font-weight:650;letter-spacing:-.02em;margin:0 0 28px;color:#f1f4f7}
+.n{display:flex;align-items:center;gap:8px;margin:-8px 0 20px;padding:10px 12px;border-radius:10px;background:rgba(248,113,104,.1);border:1px solid rgba(248,113,104,.28);color:#ffb4ad;font-size:14px;text-align:left}
+.n::before{content:"!";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#f87168;color:#16191d;font-weight:700;font-size:12px}
+a.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:46px;padding:0 18px;border-radius:12px;background:#fff;color:#1f1f1f;font-weight:600;font-size:15px;text-decoration:none;
+border:1px solid #fff;transition:background-color .15s,box-shadow .15s}
+a.btn:hover{background:#eef1f4;box-shadow:0 6px 18px -6px rgba(0,0,0,.6)}
+a.btn:active{background:#e1e5ea}
+a.btn:focus-visible{outline:none;box-shadow:0 0 0 3px #16191d,0 0 0 5px #e08a4f}
+.g{width:20px;height:20px;flex:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}a.btn{transition:none}}
+@media (max-width:420px){main{padding:32px 22px 24px;border-radius:16px}}
+</style></head><body><main>${icon}<h1>${title}</h1>${note}<a class="btn" href="${app.prefix}/api/auth/google">${GOOGLE_G}<span>Se connecter avec Google</span></a></main></body></html>`;
 }
 
 function redirect(location, status = 302) {
