@@ -752,6 +752,7 @@
     };
     M.colHead = function colHead(col, host) {
       var list = col.list;
+      var parts = S.KM().splitLeadingEmoji(list.name);
       return S.h('header', {
         class: 'kb-col-head',
         draggable: 'true',
@@ -771,8 +772,11 @@
           M.clearDropMarks();
         },
       }, [
-        S.h('span', { class: 'kb-col-icon' }, [S.icon(list.icon)]),
-        S.h('span', { class: 'kb-col-name', text: list.name, title: list.name }),
+        // One glyph per column: the list's own emoji when its name starts with one, else the status icon.
+        parts.emoji
+          ? S.h('span', { class: 'kb-col-icon kb-col-emoji', 'aria-hidden': 'true', text: parts.emoji })
+          : S.h('span', { class: 'kb-col-icon' }, [S.icon(list.icon)]),
+        S.h('span', { class: 'kb-col-name', text: parts.name, title: list.name }),
         (function () {
           var over = list.category === 'started' && global.WorkOS && global.WorkOS.wip(M.state.rows, global.WorkOS.DEFAULT_WIP);
           if (over && over.over) {
@@ -791,7 +795,8 @@
               },
             });
           }
-          return S.h('span', { class: 'kb-col-count', text: String(M.filtering() ? col.cards.length : col.total) });
+          var n = M.filtering() ? col.cards.length : col.total;
+          return S.h('span', { class: 'kb-col-count' + (n ? '' : ' is-zero'), text: String(n) });
         })(),
         S.h('button', {
           class: 'kb-iconbtn',
@@ -1211,6 +1216,14 @@
       }, [S.icon('x')]),
       M.els.detailBody,
     ]);
+    // Fade the right edge while more columns are hidden off-screen, so a cut-off column reads as "scroll for more".
+    M.updateBoardFade = function updateBoardFade() {
+      var b = M.els.board;
+      b.classList.toggle('has-more', b.scrollWidth - b.clientWidth - b.scrollLeft > 4);
+    };
+    M.els.board.addEventListener('scroll', M.updateBoardFade, { passive: true });
+    if (typeof ResizeObserver === 'function') new ResizeObserver(M.updateBoardFade).observe(M.els.board);
+    else global.addEventListener('resize', M.updateBoardFade);
     M.els.stage = S.h('div', { class: 'kb-stage' }, [M.els.board, M.els.detail]);
     M.els.root = S.h('div', { class: 'kb-root', tabindex: '-1' }, [M.els.bar, M.els.banner, M.els.stage]);
     M.root.appendChild(M.els.root);

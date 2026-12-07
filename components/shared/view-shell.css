@@ -777,7 +777,7 @@ html:has(body.tp-page--journey) body {
     opacity: 0.55;
   }
   .kb-chip--empty {
-    opacity: 0.45;
+    opacity: 0.45; /* no hover on touch: keep the empty slots tappable */
   }
   .tp-context-menu-item,
   .tbm-item,
