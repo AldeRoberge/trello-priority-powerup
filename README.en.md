@@ -1,4 +1,4 @@
-<!-- lang -->[Français](README.md) | **English**
+[🇫🇷 Français](README.md) · 🇬🇧 English
 
 # Trello Cerveau
 

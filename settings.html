@@ -121,6 +121,8 @@
   <script src="./components/shared/view-tabs.js"></script>
   <script src="./components/shared/theme-picker.js"></script>
   <link rel="stylesheet" href="./components/shared/touch-base.css?v=phone-1" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
 </head>
 <body class="tp-page tp-page--settings">
   <div id="viewTabs"></div>
@@ -502,7 +504,27 @@
 
     function renderBuildInfo(builtAt) {
       const el = document.getElementById('buildInfo');
-      el.textContent = `${BuildVersion.updatedLabel(builtAt)} · ${BuildVersion.formatUtc(builtAt)}`;
+      const parts = [];
+      if (BuildVersion.version) parts.push('v' + BuildVersion.version);
+      parts.push(BuildVersion.updatedLabel(builtAt), BuildVersion.formatUtc(builtAt));
+      el.textContent = parts.join(' · ');
+      const sha = BuildVersion.commit;
+      if (/^[0-9a-f]{7,40}$/i.test(sha)) {
+        const a = document.createElement('a');
+        a.href = 'https://github.com/AldeRoberge/trello-priority-powerup/commit/' + sha;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = sha.slice(0, 7);
+        el.append(' · ', a);
+      }
+      if (BuildVersion.runUrl) {
+        const run = document.createElement('a');
+        run.href = BuildVersion.runUrl;
+        run.target = '_blank';
+        run.rel = 'noopener';
+        run.textContent = 'déploiement';
+        el.append(' · ', run);
+      }
     }
 
     async function loadBuildInfo() {

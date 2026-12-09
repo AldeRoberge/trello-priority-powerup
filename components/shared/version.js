@@ -111,6 +111,8 @@
     const resolved = resolveBuiltAt(builtAt, lastModifiedMs(buildRes), probeMs);
     global.BuildVersion.current = resolved;
     global.BuildVersion.commit = info.commit || '';
+    global.BuildVersion.version = info.version || '';
+    global.BuildVersion.runUrl = info.runUrl || '';
     global.BuildVersion.releases = Array.isArray(releases) ? releases : [];
     return resolved;
   }
