@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Autorisation Outlook</title>
+  <title>Trello Cerveau · Autorisation Outlook</title>
   <script src="./components/shared/brand.js"></script>
   <style>
     body {
@@ -28,7 +28,7 @@
         brand && typeof brand.getAppName === 'function'
           ? brand.getAppName()
           : 'Trello Cerveau';
-      document.title = 'Autorisation Outlook — ' + appName;
+      document.title = appName + ' · Autorisation Outlook';
       var msg = document.getElementById('msg');
       if (msg) {
         msg.textContent =

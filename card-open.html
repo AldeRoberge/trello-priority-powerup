@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cerveau</title>
+  <title>Trello Cerveau · Tâche</title>
   <script src="https://p.trellocdn.com/power-up.min.js"></script>
   <link
     rel="stylesheet"
@@ -114,9 +114,9 @@
           : 'Trello Cerveau';
 
       if (brand && typeof brand.applyDocumentTitle === 'function') {
-        brand.applyDocumentTitle(document);
+        brand.applyDocumentTitle(document, 'Tâche');
       } else {
-        document.title = appName;
+        document.title = appName + ' · Tâche';
       }
 
       var overviewMount = document.getElementById('overviewMount');

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bienvenue</title>
+  <title>Trello Cerveau · Bienvenue</title>
   <script src="https://p.trellocdn.com/power-up.min.js"></script>
   <script src="./components/shared/brand.js"></script>
   <script src="./components/shared/debug-log.js"></script>
@@ -36,9 +36,9 @@
       var name =
         brand && typeof brand.getAppName === 'function' ? brand.getAppName() : 'Trello Cerveau';
       if (brand && typeof brand.applyDocumentTitle === 'function') {
-        brand.applyDocumentTitle(document);
+        brand.applyDocumentTitle(document, 'Bienvenue');
       } else {
-        document.title = name;
+        document.title = name + ' · Bienvenue';
       }
       var titleEl = document.getElementById('brandTitle');
       if (titleEl) titleEl.textContent = name;

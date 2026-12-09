@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trello Cerveau</title>
+  <title>Trello Cerveau · Tâche</title>
   <script src="https://p.trellocdn.com/power-up.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2450,10 +2450,9 @@
       var trimmed = typeof name === 'string' ? name.trim() : '';
       if (trimmed) cardNameCache = trimmed;
       document.title =
-        trimmed ||
-        (window.PriorityBrand && typeof PriorityBrand.getAppName === 'function'
-          ? PriorityBrand.getAppName()
-          : 'Trello Cerveau');
+        window.PriorityBrand && typeof PriorityBrand.pageTitle === 'function'
+          ? PriorityBrand.pageTitle(trimmed || 'Tâche')
+          : 'Trello Cerveau · ' + (trimmed || 'Tâche');
       if (infoUi && typeof infoUi.setTitle === 'function') {
         infoUi.setTitle(name || '');
       } else {

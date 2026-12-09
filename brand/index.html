@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marque · Trello Cerveau</title>
+  <title>Trello Cerveau · Marque</title>
   <meta name="description" content="Logo, couleurs et police de Trello Cerveau." />
   <link rel="icon" type="image/png" href="../assets/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -192,7 +192,8 @@
       document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
         btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-lang') === next));
       });
-      document.title = (next === 'en' ? 'Brand · ' : 'Marque · ') + (brand ? brand.getAppName() : 'Trello Cerveau');
+      var pageName = next === 'en' ? 'Brand' : 'Marque';
+      document.title = brand ? brand.pageTitle(pageName) : 'Trello Cerveau · ' + pageName;
     }
     document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
       btn.addEventListener('click', function () {

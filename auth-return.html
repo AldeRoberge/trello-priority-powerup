@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Autorisation</title>
+  <title>Trello Cerveau · Autorisation</title>
   <script src="./components/shared/brand.js"></script>
   <script src="./components/shared/debug-log.js"></script>
   <link rel="icon" type="image/png" href="./assets/icon.png" />
@@ -26,7 +26,7 @@
       var brand = window.PriorityBrand;
       var appName =
         brand && typeof brand.getAppName === 'function' ? brand.getAppName() : 'Trello Cerveau';
-      document.title = 'Autorisation ' + appName;
+      document.title = appName + ' · Autorisation';
 
       var msg = document.getElementById('msg');
       var hash = window.location.hash || '';
