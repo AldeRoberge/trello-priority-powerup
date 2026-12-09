@@ -3,6 +3,9 @@
 Les plus récentes en premier. Une section par jour : `## AAAA-MM-JJ`, puis une puce par nouveauté visible pour l'utilisateur.
 Le script `scripts/stamp-build.js` lit ce fichier au déploiement, et l'assistant s'en sert pour répondre à « quelle version ? » et « quoi de neuf ? ».
 
+## 2026-12-09
+- Nouvelle page /brand : logo sur fond nuit et sur blanc, téléchargements SVG et PNG, couleurs avec codes hex et rgb, police Lexend, en français ou en anglais.
+
 ## 2026-12-07
 - Kanban : les colonnes sont carrées et n’ont plus la barre de couleur en haut (la couleur reste sur l’icône et le compte).
 - Kanban plus calme : les valeurs vides des cartes (urgence, échéance, estimation) n’apparaissent qu’au survol, l’en-tête de colonne n’a plus qu’une icône (l’émoji du nom de la liste remplace l’icône de statut), le compte « 0 » est atténué, le lieu est plus lisible et le bord droit s’estompe quand d’autres colonnes sont hors de l’écran.
