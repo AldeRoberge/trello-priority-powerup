@@ -31,10 +31,16 @@
     return name || DEFAULT_APP_NAME;
   };
 
-  Brand.applyDocumentTitle = function (documentRef) {
+  /** Page title: "App · Page" (middle dot, app name first); just the app name when there is no page. */
+  Brand.pageTitle = function (pageName) {
+    var page = typeof pageName === 'string' ? pageName.trim() : '';
+    return page ? Brand.getAppName() + ' · ' + page : Brand.getAppName();
+  };
+
+  Brand.applyDocumentTitle = function (documentRef, pageName) {
     var doc = documentRef || (typeof document !== 'undefined' ? document : null);
-    if (!doc) return Brand.getAppName();
-    doc.title = Brand.getAppName();
+    if (!doc) return Brand.pageTitle(pageName);
+    doc.title = Brand.pageTitle(pageName);
     return doc.title;
   };
 
