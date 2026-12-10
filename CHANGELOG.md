@@ -4,6 +4,7 @@ Les plus récentes en premier. Une section par jour : `## AAAA-MM-JJ`, puis une 
 Le script `scripts/stamp-build.js` lit ce fichier au déploiement, et l'assistant s'en sert pour répondre à « quelle version ? » et « quoi de neuf ? ».
 
 ## 2026-12-10
+- La page d’accueil de bluelist.io est maintenant une courte animation (ciel bleu, herbe verte) ; le guide d’installation est à bluelist.io/config.
 - L’application s’appelle maintenant Blue List et se trouve à bluelist.io (bluelist.cloud, .dev et .work y redirigent).
 - Nouveau nom : l’application s’appelle maintenant Blue List.
 

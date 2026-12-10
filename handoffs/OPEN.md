@@ -10,4 +10,6 @@ Delete a line when it is done. Ideas outside a task's scope go here too, with th
 2026-12-09 claude: no launch.bat / setup.bat (item 12); dev server is `npm run dev` on port 8443 (PORT env). Add the .bat pair with a `pause` guard, ASCII only.
 2026-12-09 claude: browser console tagging, global error toast, crash report, health, backups (items 17 to 19, 2): audit says n/a or partial for a static Trello Power-Up; confirm with the owner before building them for the Worker (workers/trello-sheet-sync).
 - 2026-12-10 · claude: Deploy to bluelist.io fails at "Check the Cloudflare secrets exist" (run 48619909577): CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are empty on Assembly-Point/trello-priority-powerup. Not a code bug; owner runs `.\setup-bluelist.bat` (signed in to gh as a repo admin), then re-runs the workflow.
+- 2026-12-10 · claude: the landing page (`index.html`) advertises a Calendar view that does not exist yet. Build it, or remove "calendrier" from the last `.bl-proofs` item.
+- 2026-12-10 · claude: optional, in the Trello Power-Up admin set the connector URL to `https://bluelist.io/connector.html` (saves the redirect from `/index.html`).
 - 2026-12-10 · Blue List: pre-existing check failure priority-ui-mini-editors-api-mount.js over 1500 lines; split it. setup-guide.js github.io URLs for forks.

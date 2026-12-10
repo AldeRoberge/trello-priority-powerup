@@ -5,7 +5,7 @@
   --white: #FFFFFF;
   --ink: #1A1917;
   --font-sans: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-pixel: ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace;
+  --font-wide: 'Lexend Exa', 'Lexend', 'Segoe UI', sans-serif;
 }
 html, body { height: 100%; }
 body {
@@ -14,133 +14,160 @@ body {
   font-family: var(--font-sans);
   color: var(--white);
   /* Shown as is when WebGL is missing. */
-  background: linear-gradient(#05070f, #0d1430 70%, #1b4fa8);
+  background: linear-gradient(#0a2a8a, #2f8fff 45%, #d6f1ff 68%, #58b02a 70%, #1f6b12);
 }
-/* No WebGL: the ending is a plain sky that fades in. */
-body::before {
-  content: '';
-  position: fixed; inset: 0;
-  background: linear-gradient(#1752c4, #4DA3FF 38%, #ffdcb8 60%, #73b8ff 61%, #0b3a8c);
-  opacity: 0;
-  transition: opacity 1.6s ease;
-}
-body.no-gl[data-scene="4"]::before { opacity: 1; }
-body.no-gl #sky { display: none; }
-
-#sky, #pix {
+body.no-gl #sky, #sky[hidden] { display: none; }
+#sky {
   position: fixed; inset: 0;
   width: 100%; height: 100%;
   display: block;
 }
-#pix { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* Glossy bubbles drifting up: transform only, so the compositor does the work. */
+.bl-orbs { position: fixed; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 2s ease; }
+body[data-scene="3"] .bl-orbs, body[data-scene="4"] .bl-orbs { opacity: 1; }
+.bl-orbs i {
+  position: absolute; bottom: -140px; left: var(--x);
+  width: var(--s); height: var(--s);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.95) 0, rgba(255, 255, 255, 0.95) 7%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle at 60% 78%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 42%),
+    radial-gradient(circle, rgba(140, 215, 255, 0.08) 55%, rgba(255, 255, 255, 0.38) 100%);
+  animation: bl-rise var(--d) linear infinite;
+  animation-delay: var(--w);
+  will-change: transform;
+}
+@keyframes bl-rise { to { transform: translate3d(6vw, -125vh, 0); } }
 
 .bl-top {
-  position: fixed; top: 0; right: 0; z-index: 2;
+  position: fixed; top: 0; right: 0; z-index: 3;
   display: flex; gap: 6px; padding: 12px;
 }
 .bl-chip-btn {
   font: inherit; font-size: 12px; line-height: 1;
   color: var(--white);
-  background: rgba(22, 27, 34, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 8px;
-  min-width: 32px; height: 32px; padding: 0 9px;
+  background: rgba(10, 50, 130, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  min-width: 34px; height: 32px; padding: 0 10px;
   display: inline-flex; align-items: center; justify-content: center;
   cursor: pointer;
 }
-.bl-chip-btn:hover { background: rgba(22, 27, 34, 0.7); }
-.bl-chip-btn[aria-pressed="true"] { background: var(--white); color: var(--ink); border-color: var(--white); }
+.bl-chip-btn:hover { background: rgba(10, 50, 130, 0.6); }
+.bl-chip-btn[aria-pressed="true"] { background: var(--white); color: #0B4FB3; border-color: var(--white); }
 .bl-chip-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.bl-chip-btn:focus-visible, .bl-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.bl-chip-btn:focus-visible, .bl-btn:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
 #replay { visibility: hidden; }
 body[data-scene="4"] #replay { visibility: visible; }
 
 main {
-  position: fixed; inset: 0; z-index: 1;
+  position: fixed; inset: 0; z-index: 2;
   display: flex; flex-direction: column; align-items: center;
-  padding: 0 16px;
   pointer-events: none;
   text-align: center;
 }
 
 .bl-cap {
-  position: absolute; top: 13vh; left: 16px; right: 16px;
+  position: absolute; top: 20vh; left: 20px; right: 20px;
   margin: 0;
-  font-family: var(--font-pixel);
-  font-size: clamp(15px, 2.6vw, 26px);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+  font-family: var(--font-wide);
+  font-size: clamp(17px, 3.4vw, 40px);
+  font-weight: 200;
+  text-transform: lowercase;
+  text-shadow: 0 1px 14px rgba(4, 30, 100, 0.6);
   opacity: 0;
-  transition: opacity 0.25s linear;
+  transition: opacity 0.6s ease;
 }
 body[data-scene="1"] .bl-cap[data-cap="1"],
 body[data-scene="2"] .bl-cap[data-cap="2"],
 body[data-scene="3"] .bl-cap[data-cap="3"] { opacity: 1; }
 
 .bl-hero {
-  margin-top: 11vh;
+  margin-top: 13vh; padding: 0 16px;
   opacity: 0; visibility: hidden;
   transition: opacity 1.1s ease, visibility 0s linear 1.1s;
-  text-shadow: 0 1px 18px rgba(9, 40, 110, 0.55);
+  text-shadow: 0 1px 18px rgba(4, 40, 120, 0.55);
 }
 body[data-scene="4"] .bl-hero { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .bl-hero h1 {
   margin: 0;
-  font-size: clamp(44px, 9vw, 104px);
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+  font-family: var(--font-wide);
+  font-size: clamp(34px, 8vw, 96px);
+  font-weight: 200;
+  text-transform: lowercase;
+  line-height: 1.1;
 }
 .bl-tag {
-  margin: 10px 0 0;
-  font-size: clamp(16px, 2.2vw, 22px);
-  font-weight: 400;
+  margin: 12px 0 0;
+  font-size: clamp(15px, 2.1vw, 21px);
+  font-weight: 300;
 }
-.bl-cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; text-shadow: none; }
+.bl-cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; text-shadow: none; }
+/* Gel buttons: gradient body plus a lighter top half. */
 .bl-btn {
   font: inherit; font-size: 15px; font-weight: 500;
   color: var(--white);
-  background: rgba(22, 27, 34, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 10px;
-  padding: 10px 20px;
-  text-decoration: none;
-}
-.bl-btn:hover { background: rgba(22, 27, 34, 0.75); }
-.bl-btn--primary { background: var(--white); color: var(--ink); border-color: var(--white); }
-.bl-btn--primary:hover { background: #E3F0FF; }
-
-.bl-proofs {
-  position: absolute; left: 16px; right: 16px; bottom: max(20px, 5vh);
-  list-style: none; margin: 0 auto; padding: 0;
-  max-width: 860px;
-  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
-}
-.bl-proofs li {
-  font-size: clamp(12px, 1.5vw, 14px);
-  background: rgba(22, 27, 34, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.2));
+  border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: 999px;
-  padding: 6px 12px;
-  opacity: 0;
-  transition: opacity 0.35s ease;
+  padding: 10px 24px;
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgba(0, 40, 110, 0.5);
 }
-body[data-scene="3"] .bl-proofs li,
-body[data-scene="3x"] .bl-proofs li,
-body[data-scene="4"] .bl-proofs li { opacity: 1; }
+.bl-btn:hover { background-color: rgba(255, 255, 255, 0.22); }
+.bl-btn--primary {
+  background: linear-gradient(#B4F070, #62C62A 50%, #3FA812 50%, #6FD03A);
+  border-color: #D9F8B4;
+  text-shadow: 0 1px 2px rgba(20, 80, 0, 0.6);
+}
+.bl-btn--primary:hover { background: linear-gradient(#C6F58E, #74D43C 50%, #4DB81E 50%, #82DC50); }
+
+/* White wave at the bottom carrying the promises. */
+.bl-wave {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: var(--white);
+  color: #0B3F8F;
+  padding: 2px 16px max(16px, 3vh);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.bl-wave::before {
+  content: '';
+  position: absolute; left: 0; right: 0; bottom: 100%;
+  height: clamp(28px, 7vh, 70px);
+  /* Halftone dots above the curve, then the curve itself. */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V14C22 2 46 0 66 8 82 14 92 12 100 6V20Z' fill='%23fff'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+}
+body[data-scene="3"] .bl-wave, body[data-scene="4"] .bl-wave { opacity: 1; }
+.bl-proofs {
+  list-style: none; margin: 0 auto; padding: 0;
+  max-width: 980px;
+  display: flex; flex-wrap: wrap; gap: 6px 22px; justify-content: center;
+  font-size: clamp(12px, 1.45vw, 14px);
+}
+.bl-proofs li { display: flex; align-items: center; gap: 7px; opacity: 0; transition: opacity 0.4s ease; }
+.bl-proofs li::before {
+  content: '';
+  width: 10px; height: 10px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 35% 30%, #fff 0, #9BE15D 30%, #2E9B10 100%);
+}
+.bl-proofs li:nth-child(even)::before { background: radial-gradient(circle at 35% 30%, #fff 0, #7CC4FF 30%, #0B63D6 100%); }
+body[data-scene="3"] .bl-proofs li, body[data-scene="4"] .bl-proofs li { opacity: 1; }
 .bl-proofs li:nth-child(2) { transition-delay: 0.25s; }
 .bl-proofs li:nth-child(3) { transition-delay: 0.5s; }
 .bl-proofs li:nth-child(4) { transition-delay: 0.75s; }
 .bl-proofs li:nth-child(5) { transition-delay: 1s; }
 
 @media (max-height: 520px) {
-  .bl-hero { margin-top: 6vh; }
-  .bl-hero h1 { font-size: 40px; }
+  .bl-hero { margin-top: 7vh; }
+  .bl-hero h1 { font-size: 34px; }
   .bl-cta { margin-top: 12px; }
-  .bl-cap { top: 8vh; }
+  .bl-cap { top: 12vh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bl-hero, .bl-proofs li, .bl-cap, body::before { transition: none; }
+  .bl-hero, .bl-proofs li, .bl-cap, .bl-wave, .bl-orbs { transition: none; }
+  .bl-orbs i { animation: none; bottom: var(--y, 30%); }
 }

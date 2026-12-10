@@ -7,17 +7,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blue List</title>
   <meta name="description" content="Blue List : vos tâches en Kanban, Gantt et calendrier, vos données dans votre Google Drive, code source ouvert." />
-  <meta name="theme-color" content="#161B22" />
+  <meta name="theme-color" content="#0B4FB3" />
   <link rel="icon" type="image/png" href="./assets/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&family=Lexend+Exa:wght@200&display=swap" />
   <link rel="stylesheet" href="./components/landing/landing-story.css" />
   <noscript><style>.bl-hero, .bl-proofs li { opacity: 1 !important; visibility: visible !important; pointer-events: auto; }</style></noscript>
 </head>
 <body data-scene="0">
   <canvas id="sky" aria-hidden="true"></canvas>
-  <canvas id="pix" aria-hidden="true"></canvas>
+  <div class="bl-orbs" aria-hidden="true">
+    <i style="--x:6%;--s:46px;--d:19s;--w:-3s;--y:20%"></i>
+    <i style="--x:17%;--s:90px;--d:26s;--w:-14s;--y:55%"></i>
+    <i style="--x:29%;--s:28px;--d:15s;--w:-8s;--y:12%"></i>
+    <i style="--x:41%;--s:64px;--d:23s;--w:-19s;--y:70%"></i>
+    <i style="--x:55%;--s:36px;--d:17s;--w:-5s;--y:40%"></i>
+    <i style="--x:66%;--s:110px;--d:29s;--w:-22s;--y:25%"></i>
+    <i style="--x:78%;--s:52px;--d:21s;--w:-11s;--y:62%"></i>
+    <i style="--x:88%;--s:24px;--d:14s;--w:-1s;--y:35%"></i>
+    <i style="--x:94%;--s:74px;--d:25s;--w:-16s;--y:80%"></i>
+  </div>
 
   <div class="bl-top">
     <button type="button" class="bl-chip-btn" id="replay" aria-label="Rejouer" title="Rejouer">
@@ -33,12 +43,12 @@
       <span data-lang="en" hidden>Too much to keep track of.</span>
     </p>
     <p class="bl-cap" data-cap="2" aria-hidden="true">
-      <span data-lang="fr">Rebellez-vous contre ce qui bloque.</span>
-      <span data-lang="en" hidden>Rebel against what blocks you.</span>
+      <span data-lang="fr">Dégagez ce qui bloque.</span>
+      <span data-lang="en" hidden>Clear what blocks you.</span>
     </p>
     <p class="bl-cap" data-cap="3" aria-hidden="true">
-      <span data-lang="fr">Tout en orbite, rien d’oublié.</span>
-      <span data-lang="en" hidden>Everything in orbit, nothing lost.</span>
+      <span data-lang="fr">Tout au même endroit.</span>
+      <span data-lang="en" hidden>Everything in one place.</span>
     </p>
 
     <section class="bl-hero">
@@ -55,6 +65,7 @@
       </div>
     </section>
 
+    <div class="bl-wave">
     <ul class="bl-proofs">
       <li><span data-lang="fr">Vos données dans votre Google Drive</span><span data-lang="en" hidden>Your data in your Google Drive</span></li>
       <li><span data-lang="fr">Code source ouvert</span><span data-lang="en" hidden>Fully open source</span></li>
@@ -62,6 +73,7 @@
       <li><span data-lang="fr">Sauvegardes et exports multiples</span><span data-lang="en" hidden>Always backed up, several exports</span></li>
       <li><span data-lang="fr">Kanban, Gantt, calendrier, mindmap</span><span data-lang="en" hidden>Kanban, Gantt, calendar, mindmap</span></li>
     </ul>
+    </div>
   </main>
 
   <script>
