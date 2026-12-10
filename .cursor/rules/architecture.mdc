@@ -3,7 +3,7 @@ description: Map of major modules, globals, and boundaries for the Cerveau Trell
 alwaysApply: true
 ---
 
-# Architecture map (Trello Cerveau)
+# Architecture map (Blue List)
 
 Static HTML/JS/CSS Power-Up — **no bundler**. Scripts load via `<script>` and attach to `window.*`. Prefer reading the file header TOC before diving into a mega-file.
 

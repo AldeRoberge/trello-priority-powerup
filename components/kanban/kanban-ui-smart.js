@@ -49,7 +49,7 @@
       M.els.banner.hidden = M.state.authOk;
       M.els.banner.textContent = '';
       if (M.state.authOk) return;
-      M.els.banner.appendChild(S.h('span', { text: 'Autorisez Cerveau à écrire dans Trello pour déplacer et modifier les cartes.' }));
+      M.els.banner.appendChild(S.h('span', { text: 'Autorisez Blue List à écrire dans Trello pour déplacer et modifier les cartes.' }));
       M.els.banner.appendChild(S.h('button', {
         class: 'kb-btn kb-btn--primary',
         onclick: function () {

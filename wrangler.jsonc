@@ -1,0 +1,17 @@
+{
+  // Blue List site: static files served by Cloudflare at bluelist.io (built into dist/ by scripts/build-site.js).
+  // The other domains (.cloud, .dev, .work) and www redirect to bluelist.io: set up by scripts/setup-bluelist.ps1.
+  // The data Worker (Sheets sync, /work, /life) is separate: workers/trello-sheet-sync.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bluelist",
+  "compatibility_date": "2026-09-18",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "bluelist.io", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

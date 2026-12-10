@@ -9,7 +9,7 @@ Create a **Single-page application (SPA)** under **Microsoft Entra ID → App re
 
 | Choice                            | Use this? | Why                                                                           |
 | --------------------------------- | --------- | ----------------------------------------------------------------------------- |
-| **Single-page application (SPA)** | **Yes**   | The Power-Up runs in the browser (GitHub Pages). Auth uses MSAL + PKCE popup. |
+| **Single-page application (SPA)** | **Yes**   | The Power-Up runs in the browser (bluelist.io). Auth uses MSAL + PKCE popup. |
 | Web / confidential client         | No        | Would need a client secret and a backend. This Power-Up has neither.          |
 | Mobile / desktop (public client)  | No        | Wrong redirect / platform for an iframe Power-Up.                             |
 | Daemon / service principal        | No        | No user sign-in; cannot access a member’s Outlook calendar.                   |
@@ -24,15 +24,15 @@ Also:
 ## Prerequisites
 
 - Access to [Azure Portal](https://portal.azure.com) or [Microsoft Entra admin center](https://entra.microsoft.com)
-- Your Power-Up base URL on GitHub Pages, for example:  
-`https://AldeRoberge.github.io/trello-priority-powerup`
+- Your Power-Up base URL on bluelist.io, for example:  
+`https://bluelist.io`
 
 ## Step-by-step
 
 ### 1. New app registration
 
 1. Open **Microsoft Entra ID** → **App registrations** → **New registration**.
-2. **Name:** e.g. `Trello Cerveau Outlook`.
+2. **Name:** e.g. `Blue List Outlook`.
 3. **Supported account types:**
   **Accounts in any organizational directory and personal Microsoft accounts**  
    (matches `authority: https://login.microsoftonline.com/common` in the Power-Up).
@@ -52,7 +52,7 @@ Paste it into `[components/outlook/outlook-config.js](../components/outlook/outl
 clientId: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx',
 ```
 
-Commit and deploy so GitHub Pages serves the updated file.
+Commit and deploy so bluelist.io serves the updated file.
 
 ### 3. API permissions (delegated)
 
@@ -112,7 +112,7 @@ If the error JSON looks like this:
 - tenant: **Microsoft Services**
 - identity provider: **live.com**
 
-that is the **Azure Portal** app, not Trello Cerveau. Your personal Microsoft account landed in Microsoft’s shared “Services” tenant, where you cannot create App registrations.
+that is the **Azure Portal** app, not Blue List. Your personal Microsoft account landed in Microsoft’s shared “Services” tenant, where you cannot create App registrations.
 
 **Fix — create (or open) your own directory:**
 

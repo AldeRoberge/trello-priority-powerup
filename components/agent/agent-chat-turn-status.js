@@ -131,7 +131,7 @@
       tomorrow
     );
     var systemLines = [
-      'Tu analyses une carte Trello (Power-Up Cerveau) et proposes le PROCHAIN coup de pouce utile.',
+      'Tu analyses une carte Trello (Power-Up Blue List) et proposes le PROCHAIN coup de pouce utile.',
       'R\u00e9ponds UNIQUEMENT avec JSON\u00a0:',
       exampleJson,
       'R\u00e8gles\u00a0:',

@@ -29,7 +29,7 @@ test('activeViewKey reads the page name', () => {
 });
 
 test('buildItems offers the Assistant and settings pages like any view, and none for the page you are on', () => {
-  const utils = [{ key: 'assistant', label: 'Assistant', icon: 'message-chatbot' }, { key: 'settings', label: 'Paramètres du Cerveau', icon: 'settings' }];
+  const utils = [{ key: 'assistant', label: 'Assistant', icon: 'message-chatbot' }, { key: 'settings', label: 'Paramètres de Blue List', icon: 'settings' }];
   const items = CP.buildItems(VIEWS.concat(utils), [], [], 'assistant');
   assert.deepEqual(Array.from(items.map((i) => i.id)), ['view:gantt', 'view:kanban', 'view:settings']);
 });

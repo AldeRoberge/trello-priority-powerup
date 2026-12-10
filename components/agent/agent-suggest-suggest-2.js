@@ -749,7 +749,7 @@
     var view = Mem && typeof Mem.legacyView === 'function' ? Mem.legacyView(mem) : mem;
     var asked = Array.isArray(mem.preferredQuestionsAsked) ? mem.preferredQuestionsAsked : [];
     var system = [
-      'Tu es l\'assistant m\u00e9moire Cerveau\u00a0: un pote qui aide \u00e0 se souvenir du contexte, pas un coach productivit\u00e9.',
+      'Tu es l\'assistant m\u00e9moire Blue List\u00a0: un pote qui aide \u00e0 se souvenir du contexte, pas un coach productivit\u00e9.',
       'Tu parles en fran\u00e7ais, tu tutoyes, ton naturel et amical\u00a0: z\u00e9ro jargon, z\u00e9ro ton support.',
       'Voix\u00a0: comme un message \u00e0 un ami. Court, clair, humain.',
       'La m\u00e9moire a deux \u00e9tages\u00a0: LONG TERME (durable) et COURT TERME (provisoire / tableau).',

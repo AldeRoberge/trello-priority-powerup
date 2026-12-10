@@ -1,7 +1,7 @@
 // Router for https://alderoberge.com/work/* and /life/* (Worker routes next to /storage on the same zone).
 //   /<app>/api/*   JSON API, Google sign-in and the session cookie (see api.js)
 //   /<app>/sdk.js  the Trello SDK stand-in
-//   /<app>/*.html  the Power-Up pages, served from GitHub Pages through this Worker with the Trello SDK
+//   /<app>/*.html  the Power-Up pages, served from bluelist.io through this Worker with the Trello SDK
 //                  script swapped for the stand-in; they need a session, everything else is public static
 // Sign-in is the same as /storage: Google, only WORK_ALLOWED_EMAILS.
 // /work reads the work board (TRELLO_BOARD_ID), /life the home board (LIFE_BOARD_ID). Each keeps its own
@@ -11,7 +11,7 @@ import { NotAllowedError, WORK_APP, finishGoogleSignIn, isConfigured, publicOrig
 import { allData, boot, changes, jsonResponse, proxyTrello, rpc } from './api.js';
 
 const TRELLO_SDK = 'https://p.trellocdn.com/power-up.min.js';
-const DEFAULT_ASSETS = 'https://alderoberge.github.io/trello-priority-powerup';
+const DEFAULT_ASSETS = 'https://bluelist.io';
 /** https://trello.com/b/oESYPwNf/home (the short link works wherever the REST API wants a board id). */
 const DEFAULT_LIFE_BOARD = 'oESYPwNf';
 

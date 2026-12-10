@@ -1,52 +1,18 @@
-# GitHub Pages deployment
-
-This repo publishes static files from the repository root via **GitHub Actions** (`.github/workflows/static.yml`).
+# Deployment (bluelist.io)
+Every push to `main` runs `.github/workflows/deploy.yml`: unit tests, then `scripts/build-site.js` copies the site into `dist/` and `wrangler deploy` publishes it as static assets on Cloudflare (`wrangler.jsonc`, Worker `bluelist`, custom domain `bluelist.io`).
 
 ## One-time setup
+Run `setup-bluelist.bat` (or `npm run setup:bluelist`). It signs in to GitHub and Cloudflare, saves `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository secrets, adds the four zones, creates proxied placeholder DNS records and 301 redirects (`bluelist.cloud`, `.dev`, `.work` and `www.bluelist.io` to `https://bluelist.io`), then deploys once. Safe to run again.
 
-1. Open **Settings → Pages → Build and deployment**.
-2. Set **Source** to **GitHub Actions** (not **Deploy from a branch**).
-3. If **Deploy from a branch** stays enabled, GitHub also runs the built-in **`pages build and deployment`** workflow on every push. That competes with this workflow for the single Pages deployment slot and produces errors such as:
+## Runner
+Deploys use a GitHub-hosted runner by default. For a private repository, `setup-bluelist.bat -Runner` installs a self-hosted Windows runner (via `github-self-hosted-runner-tools`) and sets the repository variable `DEPLOY_RUNNER` to `["self-hosted","windows"]`. `-Runner -Uninstall` removes it. The script refuses on a public repository.
 
-   `Deployment request failed ... due to in progress deployment`
-
-## Unblock a stuck deployment
-
-When a deployment is stuck **in progress**, new runs of **Deploy static content to Pages** fail at `deploy-pages`.
-
-### Option A — GitHub CLI (recommended)
-
-Install [GitHub CLI](https://cli.github.com/) and authenticate (`gh auth login`).
-
-```powershell
-# List recent deployments (note the id of any in_progress entry)
-gh api repos/AldeRoberge/trello-priority-powerup/pages/deployments?per_page=10
-
-# Cancel a stuck deployment (replace DEPLOYMENT_ID)
-gh api -X POST repos/AldeRoberge/trello-priority-powerup/pages/deployments/DEPLOYMENT_ID/cancel
-
-# Ensure Pages source is GitHub Actions (not branch)
-gh api repos/AldeRoberge/trello-priority-powerup/pages
-gh api -X PUT repos/AldeRoberge/trello-priority-powerup/pages -f build_type=workflow
+## By hand
+```ps1
+npm run build:site
+npx wrangler@4 deploy --dry-run
 ```
+Re-run a deploy: Actions > Deploy to bluelist.io > Run workflow.
 
-Example stuck id from a failed run: `27285f2bacfc46ff65f020b476631ea9567bc8cd`.
-
-### Option B — GitHub UI
-
-1. **Settings → Pages** — review deployment history if shown.
-2. **Actions** — cancel any in-progress **pages build and deployment** or **Deploy static content to Pages** run.
-3. Wait a few minutes, then re-run the workflow.
-
-## Re-run deploy
-
-After Pages source is **GitHub Actions** and no deployment is in progress:
-
-1. **Actions → Deploy static content to Pages → Run workflow** (branch `main`), or
-2. Push any commit to `main`.
-
-## Workflow notes
-
-- **Concurrency** (`group: pages`, `cancel-in-progress: false`): runs queue so an in-flight Pages deployment can finish.
-- **`build-info.json`** is stamped on the runner before `upload-pages-artifact`; it is **not** committed back to the repo (avoids extra pushes and races with `pages-build-deployment`).
-- **`scripts/wait-pages-deployment-slot.sh`** polls the Pages deployments API before `deploy-pages`; failed deploys retry once after another wait.
+## Data Worker
+`workers/trello-sheet-sync` (Sheets sync, `/work`, `/life`) is separate: `npm --prefix workers/trello-sheet-sync run deploy`. It reads the pages from `https://bluelist.io` (`WORK_ASSETS_ORIGIN`).

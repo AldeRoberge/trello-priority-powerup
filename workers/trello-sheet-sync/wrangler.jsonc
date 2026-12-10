@@ -9,7 +9,7 @@
   "vars": {
     "TIMEZONE": "America/Toronto",
     // /work serves the Power-Up pages from GitHub Pages through this Worker
-    "WORK_ASSETS_ORIGIN": "https://alderoberge.github.io/trello-priority-powerup",
+    "WORK_ASSETS_ORIGIN": "https://bluelist.io",
     // /life: the home board (https://trello.com/b/oESYPwNf/home)
     "LIFE_BOARD_ID": "oESYPwNf"
   },

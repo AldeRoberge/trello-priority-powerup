@@ -1,12 +1,12 @@
-# /work : le Cerveau sans Trello
+# /work : Blue List sans Trello
 
-`https://alderoberge.com/work/` ouvre les vues du Cerveau directement (Dashboard, Tableau, Kanban, Gantt, Mindmap, Documents...), sans ouvrir Trello, la carte puis le Power-Up. Même principe que `/storage` : un Worker Cloudflare sur une route du domaine, connexion Google, seules les adresses autorisées entrent.
+`https://alderoberge.com/work/` ouvre les vues de Blue List directement (Dashboard, Tableau, Kanban, Gantt, Mindmap, Documents...), sans ouvrir Trello, la carte puis le Power-Up. Même principe que `/storage` : un Worker Cloudflare sur une route du domaine, connexion Google, seules les adresses autorisées entrent.
 
 ## Comment ça marche
 
 ```
 navigateur ──▶ alderoberge.com/work/*  (Worker trello-sheet-sync)
-                 ├─ pages et scripts : lus sur GitHub Pages, la page remplace power-up.min.js par /work/sdk.js
+                 ├─ pages et scripts : lus sur bluelist.io, la page remplace power-up.min.js par /work/sdk.js
                  ├─ /work/api/rpc, /data   données du Power-Up (Durable Object, SQLite)
                  ├─ /work/api/trello/1/*   API REST Trello (clé et jeton ajoutés par le Worker)
                  └─ /work/api/sheet/*      synchro Google Sheet (la session remplace le secret partagé)

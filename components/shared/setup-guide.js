@@ -21,7 +21,7 @@
     var repo = str(raw.repo).replace(/[^A-Za-z0-9._-]/g, '') || defaults.repo || UPSTREAM.repo;
     var appKey = str(raw.appKey).toLowerCase();
     return {
-      appName: str(raw.appName) || defaults.appName || 'Trello Cerveau',
+      appName: str(raw.appName) || defaults.appName || 'Blue List',
       owner: owner,
       repo: repo,
       author: str(raw.author) || owner,
@@ -88,7 +88,7 @@
 
   /** Owner/repo default to the site the guide is served from (owner.github.io/repo/). */
   function defaultsFromLocation(loc, brandName) {
-    var d = { owner: UPSTREAM.owner, repo: UPSTREAM.repo, appName: brandName || 'Trello Cerveau' };
+    var d = { owner: UPSTREAM.owner, repo: UPSTREAM.repo, appName: brandName || 'Blue List' };
     var host = loc && typeof loc.hostname === 'string' ? loc.hostname : '';
     var m = /^([a-z0-9-]+)\.github\.io$/i.exec(host);
     if (m) {

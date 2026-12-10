@@ -1,8 +1,8 @@
 {
-  "name": "trello-priority-powerup",
+  "name": "blue-list",
   "private": true,
   "license": "MIT",
-  "description": "Trello Cerveau — Power-Up Trello pour scoring urgence/impact/facilité avec badges et libellés de palier",
+  "description": "Blue List — Power-Up Trello pour décider quoi faire en premier (urgence, impact, facilité)",
   "engines": {
     "node": ">=18"
   },
@@ -32,7 +32,9 @@
     "setup:work": "powershell -ExecutionPolicy Bypass -File scripts/setup-work.ps1",
     "setup:sheet-sync": "powershell -ExecutionPolicy Bypass -File scripts/setup-sheet-sync.ps1",
     "setup:documents-drive": "powershell -ExecutionPolicy Bypass -File scripts/setup-documents-drive.ps1",
-    "setup:keep": "powershell -ExecutionPolicy Bypass -File scripts/setup-keep.ps1"
+    "setup:keep": "powershell -ExecutionPolicy Bypass -File scripts/setup-keep.ps1",
+    "build:site": "node scripts/build-site.js",
+    "setup:bluelist": "powershell -ExecutionPolicy Bypass -File scripts/setup-bluelist.ps1"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1"

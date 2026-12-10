@@ -32,7 +32,7 @@
    * Status-first hero + Motifs + open tasks + contextual actions.
    *
    * config.compact — card-back / embedded strip: no accordion chrome, tighter
-   * layout, short action labels (used by the Trello Cerveau card-back section).
+   * layout, short action labels (used by the Blue List card-back section).
    * When onAction is provided, compact still shows action chips + composers and
    * interactive task checks; without onAction it stays read-only.
    * config.actionsOnly — popup footer: actions + composers only (no Résumé chrome).

@@ -1,0 +1,65 @@
+# Deploys Blue List to Cloudflare (bluelist.io) on every push to main, after the unit tests pass.
+# One-time setup: run setup-bluelist.bat (adds the Cloudflare secrets and the DEPLOY_RUNNER variable).
+# Runner: GitHub-hosted by default. After setup-bluelist.bat installs a self-hosted runner (private repos only),
+# set the repository variable DEPLOY_RUNNER to ["self-hosted","windows"].
+name: Deploy to bluelist.io
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests
+        run: npm run test:unit
+
+  deploy:
+    needs: test
+    runs-on: ${{ fromJSON(vars.DEPLOY_RUNNER || '"ubuntu-latest"') }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the Cloudflare secrets exist
+        shell: bash
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Run setup-bluelist.bat once to add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID."
+            exit 1
+          fi
+
+      - name: Write build timestamp
+        shell: bash
+        run: node scripts/stamp-build.js
+
+      # A per-commit ?v= makes every deploy load fresh JS/CSS instead of cached copies.
+      - name: Version asset URLs (cache-bust)
+        shell: bash
+        run: node scripts/version-assets.js "$GITHUB_SHA"
+
+      - name: Build site
+        shell: bash
+        run: node scripts/build-site.js
+
+      - name: Deploy to Cloudflare
+        shell: bash
+        run: npx --yes wrangler@4 deploy

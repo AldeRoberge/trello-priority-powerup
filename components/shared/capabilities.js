@@ -29,12 +29,12 @@
     {
       id: 'card-back-section',
       label: 'Section dos de carte',
-      how: 'Ouvrir une carte — section Cerveau et ouverture auto du modal.',
+      how: 'Ouvrir une carte — section Blue List et ouverture auto du modal.',
     },
     {
       id: 'board-buttons',
       label: 'Boutons du tableau',
-      how: 'Menu du tableau — Paramètres du Cerveau / Assistant / Gantt.',
+      how: 'Menu du tableau — Paramètres de Blue List / Assistant / Gantt.',
     },
     {
       id: 'list-sorters',

@@ -46,7 +46,7 @@ Le script (reprenable : l’état est dans `workers/trello-sheet-sync/.setup-sta
 6. enregistre le webhook Trello et lance la première synchronisation ;
 7. génère un **code de connexion** (copié dans le presse-papiers).
 
-Ensuite, dans Trello : **Paramètres du Cerveau → Google Sheets** (ou le bouton *Connecter Google Sheets* de la vue Table)
+Ensuite, dans Trello : **Paramètres de Blue List → Google Sheets** (ou le bouton *Connecter Google Sheets* de la vue Table)
 → collez le code → **Connecter**.
 
 ## Colonnes personnalisables

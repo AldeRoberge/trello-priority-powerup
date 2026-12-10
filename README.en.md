@@ -1,6 +1,6 @@
 [🇫🇷 Français](README.md) · 🇬🇧 English
 
-# Trello Cerveau
+# Blue List
 
 A Trello Power-Up to decide what to do first: urgency / impact / ease priority, subtasks, Gantt, Kanban, Documents and an AI assistant, right inside your boards.
 
@@ -26,7 +26,7 @@ A Trello Power-Up to decide what to do first: urgency / impact / ease priority, 
 
 ## Quick start
 
-The Power-Up is a static site (HTML/JS/CSS, no build step) hosted on GitHub Pages.
+The Power-Up is a static site (HTML/JS/CSS, no build step) hosted on Cloudflare (bluelist.io).
 
 1. **Fork** this repository, then in *Settings → Pages* choose **Source: GitHub Actions**. Every push to `main` deploys the site.
 2. At [trello.com/power-ups/admin](https://trello.com/power-ups/admin), create a Power-Up with the connector URL `https://VOTRE-UTILISATEUR.github.io/trello-priority-powerup/index.html`.

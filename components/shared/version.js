@@ -67,7 +67,7 @@
 
   function updatedLabel(iso) {
     const ago = relativeAgo(iso);
-    const prefix = 'Binaires de l\'application Cerveau mis à jour';
+    const prefix = 'Binaires de l\'application Blue List mis à jour';
     return ago === 'à l\'instant' ? `${prefix} à l\'instant` : `${prefix} ${ago}`;
   }
 
