@@ -10,12 +10,12 @@
       bub: [], pops: [], fish: [], rain: [], petal: [], tw: [], lastBeat: -1
     };
     for (i = 0; i < 40; i++) S.tw.push({ x: r() * L.W, y: r() * L.hz * 0.85, ph: r() * TAU });
-    for (i = 0; i < (T.fish || 0); i++) S.fish.push({ x: L.slope1 + r() * (L.W - L.slope1), y: L.hz + (0.2 + r() * 0.6) * (L.seabed - L.hz), v: (14 + r() * 26) * (r() < 0.5 ? -1 : 1), sz: 0.7 + r() * 0.8, ph: r() * TAU, hue: r() });
+    for (i = 0; i < (T.fish || 0); i++) S.fish.push({ x: (L.slope1 || 0) + r() * (L.W - (L.slope1 || 0)), y: L.hz + (0.2 + r() * 0.6) * (L.seabed - L.hz), v: (14 + r() * 26) * (r() < 0.5 ? -1 : 1), sz: 0.7 + r() * 0.8, ph: r() * TAU, hue: r() });
     for (i = 0; i < (T.storm ? 90 : 0); i++) S.rain.push({ x: r() * L.W, y: r() * L.hz, v: 500 + r() * 400 });
     for (i = 0; i < (T.petals || 0); i++) S.petal.push({ x: r() * L.W, y: r() * L.hz, v: 12 + r() * 22, ph: r() * TAU, hue: r() });
     S.onArrive = function (nm, j) {
-      if (nm !== 'sea' || j < 3 || j > 6) return;
-      var p = j < 6 ? L.reps[j - 3] : { x: L.landX, y: L.seabed - 8 * L.k };
+      if (nm !== 'sea' || j < 3 || j > 6 || !L.reps.length) return;
+      var p = j < 6 ? L.reps[j - 3] : L.repEnd;
       burst(S, p, Math.round((6 + Math.random() * 6) * T.bubbles), 1.3);
     };
     return S;
@@ -25,23 +25,23 @@
     var k = S.L.k;
     for (var i = 0; i < n; i++) {
       if (S.bub.length > 260) S.bub.shift();
-      S.bub.push({ x: p.x + (Math.random() - 0.5) * 16 * k, y: p.y - Math.random() * 6 * k, r: (2 + Math.random() * 5 * big) * k, vy: (22 + Math.random() * 38), ph: Math.random() * TAU, wob: 4 + Math.random() * 9, hue: Math.random() });
+      S.bub.push({ top: p.top, x: p.x + (Math.random() - 0.5) * 16 * k, y: p.y - Math.random() * 6 * k, r: (2 + Math.random() * 5 * big) * k * (p.s || 1), vy: (22 + Math.random() * 38), ph: Math.random() * TAU, wob: 4 + Math.random() * 9, hue: Math.random() });
     }
   }
 
   // Physics: bubbles rise, rain falls, fish swim. One burst of bubbles on every beat.
   J.step = function (S, dt, B, list) {
     var L = S.L, T = S.T, bi = Math.floor(B), i;
-    if (bi !== S.lastBeat) { S.lastBeat = bi; burst(S, L.floorPts[(Math.random() * L.floorPts.length) | 0], Math.max(1, Math.round(2 * T.bubbles)), 0.8); }
+    if (bi !== S.lastBeat && L.floorPts.length) { S.lastBeat = bi; burst(S, L.floorPts[(Math.random() * L.floorPts.length) | 0], Math.max(1, Math.round(2 * T.bubbles)), 0.8); }
     list.forEach(function (p) {
       if (p.nm !== 'sea' || p.hop < 3 || p.hop > 5) return;
-      var h = J.pointAt(p.R.path, p.s);
-      if (h.x > L.slope1 && Math.random() < 0.7 * T.bubbles * dt * 30) burst(S, h, 1, 0.6);
+      var h = J.pointAt(p.R.path, p.s); if (L.surf) h.top = L.surf(h);
+      if (h.x > (L.slope1 || 0) && Math.random() < 0.7 * T.bubbles * dt * 30) burst(S, h, 1, 0.6);
     });
     for (i = S.bub.length - 1; i >= 0; i--) {
       var b = S.bub[i];
       b.y -= b.vy * dt; b.vy += 5 * dt;
-      if (b.y < L.hz + 2) { S.pops.push({ x: b.x, a: 0, r: b.r }); S.bub.splice(i, 1); }
+      if (b.y < (b.top || L.hz) + 2) { S.pops.push({ x: b.x, y: b.top || L.hz, a: 0, r: b.r }); S.bub.splice(i, 1); }
     }
     for (i = S.pops.length - 1; i >= 0; i--) { S.pops[i].a += dt / 0.7; if (S.pops[i].a >= 1) S.pops.splice(i, 1); }
     S.fish.forEach(function (f) { f.x += f.v * dt; if (f.x > L.W + 40) f.x = L.slope1 - 30; if (f.x < L.slope1 - 30) f.x = L.W + 40; });
@@ -61,7 +61,7 @@
     });
     S.pops.forEach(function (p) {
       ctx.strokeStyle = 'rgba(255,255,255,' + (0.7 * (1 - p.a)).toFixed(2) + ')'; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.ellipse(p.x, L.hz + 2, (3 + 16 * p.a) * k, (1 + 3 * p.a) * k, 0, 0, TAU); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(p.x, (p.y || L.hz) + 2, (3 + 16 * p.a) * k, (1 + 3 * p.a) * k, 0, 0, TAU); ctx.stroke();
     });
   }
 
@@ -138,13 +138,15 @@
     });
   }
 
-  J.render = function (ctx, S, t, B, list) {
+  J.drawBubbles = drawBubbles; J.drawFish = drawFish;
+  J.renderPanorama = function (ctx, S, t, B, list) {
     var L = S.L, T = S.T, en = S.en, bp = Math.floor(B) + J.ease(B % 1), i;
     ctx.drawImage(S.bg, 0, 0, L.W, L.H);
     drawSky(ctx, S, t, B);
     J.drawLinks(ctx, S, t);
     J.drawPlanet(ctx, S, bp, t, en.sky[7], en.sea[7]);
     L.sats.forEach(function (s, n) { J.drawSat(ctx, S, s, n, en.sky[3 + n], t, bp); });
+    if (S.hook) S.hook(ctx, t);
     drawSurface(ctx, S, t);
     drawFish(ctx, S, t, B);
     drawCable(ctx, S, t);
@@ -157,8 +159,11 @@
     drawBubbles(ctx, S, t);
     J.drawPackets(ctx, S, list, t);
     J.drawEvents(ctx, S, t);
+    if (L.noVig) return;
     var vg = ctx.createRadialGradient(L.W / 2, L.H / 2, L.m * 0.5, L.W / 2, L.H / 2, Math.max(L.W, L.H) * 0.75);
     vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,10,' + T.vig + ')');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, L.W, L.H);
   };
+  J.scenes = J.scenes || {};
+  J.scenes.panorama = { build: J.build, paint: J.paintBg, render: J.renderPanorama };
 })();

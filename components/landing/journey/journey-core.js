@@ -110,6 +110,8 @@
     };
   }
 
+  J.route = route; J.bow = bow; J.sagLine = sagLine; J.join = join;
+
   // Layout of every structure for a viewport, plus the two routes (sky and sea).
   J.build = function (W, H, T) {
     var P = W < H * 0.9, m = Math.min(W, H), k = J.clamp(P ? W / 520 : m / 820, 0.55, 1.5);
@@ -176,6 +178,7 @@
       join([run(x3, L.landX), riser, [{ x: L.landX, y: hz }, L.platform.node]]),
       bow(L.platform.node, L.planet.outP, 10 * k, 24)];
     L.reps = [r1, { x: x2, y: floorY(x2) }, { x: x3, y: floorY(x3) }];
+    L.repEnd = { x: L.landX, y: seabed - 8 * k };
     L.cable = join(seaHops.slice(2, 6));
     L.floorPts = run(r1.x, L.landX);
 

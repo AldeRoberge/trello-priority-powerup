@@ -10,18 +10,20 @@
   function lang() { return document.documentElement.lang === 'en' ? 'en' : 'fr'; }
 
   function build() {
+    var hero0 = document.querySelector('.bl-hero'); if (hero0) hero0.style.opacity = '';
     var T = themes[cur], dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    bgCv.width = canvas.width; bgCv.height = canvas.height;
-    var L = J.build(W, H, T), bctx = bgCv.getContext('2d');
-    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    J.paintBg(bctx, W, H, L, T);
-    S = J.newState(L, T, bgCv, J.makePlanet(T, L.planet.r));
+        var sc = J.scenes[T.scene] || J.scenes.panorama, L = sc.build(W, H, T);
+    var bw = L.bgW || W, bd = L.bgDpr || dpr, bctx = bgCv.getContext('2d');
+    bgCv.width = Math.round(bw * bd); bgCv.height = Math.round(H * bd);
+    bctx.setTransform(bd, 0, 0, bd, 0, 0);
+    sc.paint(bctx, bw, H, L, T);
+    S = J.newState(L, T, bgCv, L.planet ? J.makePlanet(T, L.planet.r) : null); S.scene = sc; S.dt = 0.016;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var root = document.documentElement.style;
     root.setProperty('--btn-a', T.ui.a); root.setProperty('--btn-b', T.ui.b); root.setProperty('--btn-c', T.ui.c);
-    root.setProperty('--sky-fallback', T.sky[0]);
+    root.setProperty('--sky-fallback', (T.sky || T.board)[0]);
     // Warm up bubbles and rain so the first frame is already alive
     var B0 = 9, tt;
     for (tt = 0; tt < 3; tt += 0.05) { var l0 = J.waves(S, B0 + tt * T.bpm / 60); J.step(S, 0.05, B0 + tt * T.bpm / 60, l0); }
@@ -34,7 +36,7 @@
     var B = 9 + t * T.bpm / 60;
     var list = J.waves(S, B);
     J.step(S, dt, B, list);
-    J.render(ctx, S, t, B, list);
+    S.dt = dt; S.scene.render(ctx, S, t, B, list);
     if (!once && running) raf = requestAnimationFrame(frame);
   }
   function start() { if (running || reduce.matches || document.hidden) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }

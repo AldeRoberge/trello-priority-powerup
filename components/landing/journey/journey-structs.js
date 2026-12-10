@@ -6,6 +6,7 @@
 
   function proj(P, X, Y, Z, c, s, D) {
     var xr = X * c - Z * s, zr = X * s + Z * c, ps = D / (D + zr);
+    if (P.iso) return { x: P.x + (xr - zr) * 0.7071, y: P.y - Y * 0.8165 + (xr + zr) * 0.4082, z: xr + zr };
     return { x: P.x + xr * ps, y: P.y - Y * ps, z: zr };
   }
 
@@ -59,7 +60,7 @@
     var wp = (bp % 1) * 1.2 - 0.1;
     ctx.globalCompositeOperation = 'lighter';
     seg.forEach(function (e) {
-      var a = Math.max(0, 1 - Math.abs(e[5] - wp) / 0.15) * 0.55 + en * 0.7 * (1 - 0.4 * e[5]);
+      var a = Math.max(0, 1 - Math.abs(e[5] - wp) / 0.15) * 0.55 + en * 0.7 * (1 - 0.4 * e[5]) + (P.level != null && e[5] <= P.level ? 0.5 : 0);
       if (a < 0.05) return;
       a = Math.min(1, a);
       ctx.strokeStyle = J.irid(T, e[5] * 0.7 + t * 0.12, a * (e[4] > 0 ? 0.6 : 1));
@@ -165,7 +166,7 @@
 
   J.drawSat = function (ctx, S, sat, i, en, t, bp) {
     var T = S.T, k = S.L.k, tilt = sat.tilt + Math.sin(t * 0.6 + i) * 0.08;
-    ctx.save(); ctx.translate(sat.x, sat.y + Math.sin(t * 0.8 + i * 2) * 3 * k); ctx.rotate(tilt); ctx.scale(k, k);
+    ctx.save(); ctx.translate(sat.x, sat.y + Math.sin(t * 0.8 + i * 2) * 3 * k); ctx.rotate(tilt); ctx.scale(k * (sat.s || 1), k * (sat.s || 1));
     ctx.globalCompositeOperation = 'lighter';
     J.glow(ctx, 0, 0, 46 + 30 * en, [[0, J.irid(T, t * 0.1 + i * 0.2, 0.18 + 0.4 * en)], [1, J.irid(T, 0.5, 0)]]);
     ctx.globalCompositeOperation = 'source-over';
