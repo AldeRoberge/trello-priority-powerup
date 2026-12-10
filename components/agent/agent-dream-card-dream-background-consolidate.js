@@ -108,7 +108,7 @@ var S = (global.PriorityAgentParts = global.PriorityAgentParts || {});
       {
         role: 'system',
         content: [
-          'Tu es en phase R\u00caVE (consolidation asynchrone entre conversations) pour une carte Trello (Power-Up Cerveau).',
+          'Tu es en phase R\u00caVE (consolidation asynchrone entre conversations) pour une carte Trello (Power-Up Blue List).',
           profileLanguageInstruction(context && context.profile),
           'Mission\u00a0: maintenir une Description COURTE = r\u00e9sum\u00e9 de la t\u00e2che + infos misc absentes des autres champs carte.',
           'R\u00e9ponds UNIQUEMENT avec JSON\u00a0:',
@@ -319,7 +319,7 @@ var S = (global.PriorityAgentParts = global.PriorityAgentParts || {});
       {
         role: 'system',
         content: [
-          'Tu fais un contr\u00f4le de coh\u00e9rence (sanity check) \u00e0 l\'ouverture d\'une carte Trello (Power-Up Cerveau).',
+          'Tu fais un contr\u00f4le de coh\u00e9rence (sanity check) \u00e0 l\'ouverture d\'une carte Trello (Power-Up Blue List).',
           'Cherche les discontinuit\u00e9s / contradictions entre statut, sous-t\u00e2ches, blocage et \u00e9ch\u00e9ance.',
           'R\u00e9ponds UNIQUEMENT avec JSON\u00a0:',
           '{"hasIssue":true,"message":"…","suggestions":["…"],"followUps":[{"label":"…","actions":[…]}]}',

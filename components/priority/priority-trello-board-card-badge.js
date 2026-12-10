@@ -448,7 +448,7 @@
       return cfg.appName.trim();
     }
     var PU = priorityUI();
-    return (PU && PU.DEFINE_PRIORITY_LABEL) || 'Trello Cerveau';
+    return (PU && PU.DEFINE_PRIORITY_LABEL) || 'Blue List';
   }
 
   function definePriorityLabel() {

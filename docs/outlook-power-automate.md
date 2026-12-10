@@ -81,7 +81,7 @@ concat(
 )
 ```
 
-Cerveau masquera cette ligne dans le popup (**Afficher les métadonnées masquées**).
+Blue List masquera cette ligne dans le popup (**Afficher les métadonnées masquées**).
 
 ### 6. Enregistrer et activer
 
@@ -213,11 +213,11 @@ Test : changez l’échéance d’une carte déjà liée → attendez le prochai
 
 ---
 
-## Ce que Cerveau fait / ne fait pas
+## Ce que Blue List fait / ne fait pas
 
 | | |
 |--|--|
 | **Power Automate** | Crée/met à jour Outlook et écrit `[outlook-event-id]: …` |
-| **Cerveau** | Masque cette métadonnée dans le popup |
+| **Blue List** | Masque cette métadonnée dans le popup |
 
 Gantt **Connecter Outlook** = autre chemin (Graph / Entra), pas requis pour Automate.

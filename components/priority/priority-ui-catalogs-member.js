@@ -1,5 +1,5 @@
 /**
- * Priority UI + scoring for the Cerveau / Priorité Power-Up.
+ * Priority UI + scoring for the Blue List / Priorité Power-Up.
  * Loaded via <script> — exposes window.PriorityUI (no module bundler).
  *
  * Role: pure UI + math for the card popup editor (popup.html). Does NOT talk

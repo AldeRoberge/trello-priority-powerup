@@ -46,7 +46,7 @@ Le script (reprenable : l’état est dans `workers/trello-sheet-sync/.setup-sta
 6. enregistre le webhook Trello et lance la première synchronisation ;
 7. génère un **code de connexion** (copié dans le presse-papiers).
 
-Ensuite, dans Trello : **Paramètres du Cerveau → Google Sheets** (ou le bouton *Connecter Google Sheets* de la vue Table)
+Ensuite, dans Trello : **Paramètres de Blue List → Google Sheets** (ou le bouton *Connecter Google Sheets* de la vue Table)
 → collez le code → **Connecter**.
 
 ## Colonnes personnalisables
@@ -59,7 +59,7 @@ Bouton **Colonnes** de la vue Table : cocher/décocher et réordonner. Le même 
 | Catégorie | ⇄ | champ personnalisé texte « Catégorie » (créé au besoin ; nécessite le Power-Up *Custom Fields*) |
 | Objet | ⇄ | titre de la carte |
 | Statut | ⇄ | liste de la carte ; menu déroulant dans le Sheet |
-| Description | ⇄ | partie visible seulement ; les métadonnées cachées de Cerveau sont préservées |
+| Description | ⇄ | partie visible seulement ; les métadonnées cachées de Blue List sont préservées |
 | Urgence, Impact et besoin, Priorité, Palier, Progrès | Trello → Sheet | calculés par le Power-Up dans le navigateur, poussés quand la vue Table est ouverte |
 | Échéance, Carte | Trello → Sheet | lecture seule |
 

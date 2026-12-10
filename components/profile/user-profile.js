@@ -1,5 +1,5 @@
 /**
- * Member profile — personal preferences & feature flags for a custom Cerveau
+ * Member profile — personal preferences & feature flags for a custom Blue List
  * experience. Stored at member/private (same privacy lane as agentProvider).
  * Exposes window.UserProfile (no bundler).
  *
@@ -331,7 +331,7 @@
       agentFace: 'classic',
       /** Opt-in console diagnostics (member-scoped; not sent to the LLM). */
       debugLogging: false,
-      /** Open the Cerveau editor modal automatically when a card is opened. */
+      /** Open the Blue List editor modal automatically when a card is opened. */
       autoOpenCerveau: true,
       updatedAt: ''
     };

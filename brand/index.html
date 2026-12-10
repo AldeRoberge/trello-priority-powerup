@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marque · Trello Cerveau</title>
-  <meta name="description" content="Logo, couleurs et police de Trello Cerveau." />
+  <title>Marque · Blue List</title>
+  <meta name="description" content="Logo, couleurs et police de Blue List." />
   <link rel="icon" type="image/png" href="../assets/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -73,7 +73,7 @@
 <body>
 <main>
   <header>
-    <h1 id="brandName">Trello Cerveau</h1>
+    <h1 id="brandName">Blue List</h1>
     <p class="lede">
       <span data-lang="fr">Identité visuelle : une icône de cerveau bleue sur fond nuit, et des couleurs sobres.</span>
       <span data-lang="en" hidden>Visual identity: a blue brain icon on night, with calm supporting colours.</span>
@@ -192,7 +192,7 @@
       document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
         btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-lang') === next));
       });
-      document.title = (next === 'en' ? 'Brand · ' : 'Marque · ') + (brand ? brand.getAppName() : 'Trello Cerveau');
+      document.title = (next === 'en' ? 'Brand · ' : 'Marque · ') + (brand ? brand.getAppName() : 'Blue List');
     }
     document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
       btn.addEventListener('click', function () {

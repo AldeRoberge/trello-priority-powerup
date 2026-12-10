@@ -60,7 +60,7 @@ LOGIN="$(gh api user --jq .login)"
 ok "Connecté à GitHub en tant que $LOGIN"
 
 step 2 "Vos choix"
-[ -n "$APP_NAME" ] || APP_NAME="$(ask "Nom de l'application" "Trello Cerveau")"
+[ -n "$APP_NAME" ] || APP_NAME="$(ask "Nom de l'application" "Blue List")"
 [ -n "$REPO" ]     || REPO="$(ask "Nom du dépôt GitHub" "trello-priority-powerup")"
 [ -n "$OWNER" ]    || OWNER="$LOGIN"
 if [ "$OWNER" != "$LOGIN" ]; then

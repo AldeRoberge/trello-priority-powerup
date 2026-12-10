@@ -1,6 +1,6 @@
 [🇫🇷 Français](README.md) · 🇬🇧 English
 
-# Trello Cerveau
+# Blue List
 
 A Trello Power-Up to decide what to do first: urgency / impact / ease priority, subtasks, Gantt, Kanban, Documents and an AI assistant, right inside your boards.
 

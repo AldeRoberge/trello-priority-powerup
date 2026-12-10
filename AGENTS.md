@@ -101,7 +101,7 @@ I paste each command into a fresh PowerShell window, so every command:
 
 ## This project
 
-- **What it is:** Trello Cerveau, a Trello Power-Up to decide what to do first (urgency, impact and ease priority, subtasks, Gantt, Kanban, Mindmap, Documents, an AI assistant). Every push to `main` deploys to GitHub Pages through `.github/workflows/static.yml` (about 20 to 30 s).
+- **What it is:** Blue List, a Trello Power-Up to decide what to do first (urgency, impact and ease priority, subtasks, Gantt, Kanban, Mindmap, Documents, an AI assistant). Every push to `main` deploys to GitHub Pages through `.github/workflows/static.yml` (about 20 to 30 s).
 - **Read first:** `docs/architecture.md` before editing a view or the assistant: big files are split into ordered parts (`*.parts.json`), view state lives on `M.`, shared helpers on `S.`. `npm run check` must pass (page script lists, 1500-line limit). A new script file must be added to every page that loads its component, in manifest order.
 - **Check:** `cd "C:\Users\demersa\Documents\GitHub\trello-priority-powerup"; npm run check; npm run test:unit`
 - **Deploy the Worker:** `cd "C:\Users\demersa\Documents\GitHub\trello-priority-powerup"; npm --prefix workers/trello-sheet-sync run deploy`

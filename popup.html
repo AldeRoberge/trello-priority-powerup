@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trello Cerveau</title>
+  <title>Blue List</title>
   <script src="https://p.trellocdn.com/power-up.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -241,7 +241,7 @@
       <span class="tp-popup-boot-spinner" aria-hidden="true">
         <i class="ti ti-loader-2"></i>
       </span>
-      <p class="tp-popup-boot-msg" id="popupBootMsg">Ouverture de Cerveau…</p>
+      <p class="tp-popup-boot-msg" id="popupBootMsg">Ouverture de Blue List…</p>
       <div
         class="tp-popup-boot-bar"
         id="popupBootBarTrack"
@@ -404,7 +404,7 @@
       var icon = boot && boot.querySelector('.tp-popup-boot-spinner .ti');
       var steps = document.getElementById('popupBootSteps');
       var bar = document.getElementById('popupBootBarTrack');
-      if (msg) msg.textContent = text || 'Ouverture de Cerveau\u2026';
+      if (msg) msg.textContent = text || 'Ouverture de Blue List\u2026';
       if (boot) {
         boot.classList.toggle('is-error', !!isError);
         boot.setAttribute('aria-busy', isError ? 'false' : 'true');
@@ -483,7 +483,7 @@
         }
       });
       bootActiveId = null;
-      setBootMessage('Cerveau est pr\u00eat', false);
+      setBootMessage('Blue List est pr\u00eat', false);
       renderBootSteps();
       bootSettled = true;
       document.body.classList.remove('is-boot-error');
@@ -2453,7 +2453,7 @@
         trimmed ||
         (window.PriorityBrand && typeof PriorityBrand.getAppName === 'function'
           ? PriorityBrand.getAppName()
-          : 'Trello Cerveau');
+          : 'Blue List');
       if (infoUi && typeof infoUi.setTitle === 'function') {
         infoUi.setTitle(name || '');
       } else {
@@ -6179,7 +6179,7 @@
               // Popup width is fixed (narrow) by Trello; modal is wide enough for statut mapping.
               return t
                 .modal({
-                  title: 'Paramètres du Cerveau',
+                  title: 'Paramètres de Blue List',
                   url: PriorityTrello.pageUrl('./settings.html'),
                   fullscreen: true,
                   accentColor: '#22272B',
@@ -6221,7 +6221,7 @@
       selection = selection || {};
       return t
         .modal({
-          title: 'Paramètres du Cerveau',
+          title: 'Paramètres de Blue List',
           url: PriorityTrello.pageUrl('./settings.html'),
           fullscreen: true,
           accentColor: '#22272B',

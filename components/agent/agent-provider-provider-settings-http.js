@@ -154,7 +154,7 @@ var S = (global.PriorityAgentParts = global.PriorityAgentParts || {});
           typeof global.PriorityBrand.getAppName === 'function' &&
           global.PriorityBrand.getAppName()) ||
         (global.PriorityRestConfig && global.PriorityRestConfig.appName) ||
-        'Trello Cerveau';
+        'Blue List';
     }
     return headers;
   }

@@ -688,7 +688,7 @@ var S = (global.PriorityUIParts = global.PriorityUIParts || {});
     if (cfg && typeof cfg.appName === 'string' && cfg.appName.trim()) {
       return cfg.appName.trim();
     }
-    return 'Trello Cerveau';
+    return 'Blue List';
   }
 
   /** Card-back CTA / modal title — product name from PriorityBrand.appName. */

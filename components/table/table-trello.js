@@ -142,7 +142,7 @@
     need(await PT().restPutCard(t, id, { name: name }));
   }
 
-  /** `row.fullDesc` still holds the hidden Cerveau metadata; only the visible text is replaced. */
+  /** `row.fullDesc` still holds the hidden Blue List metadata; only the visible text is replaced. */
   async function saveDesc(t, row, visible) {
     await ensureAuth(t);
     var dm = global.DescMeta;

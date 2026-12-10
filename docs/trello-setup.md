@@ -37,14 +37,14 @@ Après le déploiement GitHub Pages, enregistrez ou mettez à jour le Power-Up s
 5. Enregistrer, attendre la fin du déploiement GitHub Pages si l'URL du connecteur vient de changer.
 6. Sur chaque tableau : **retirer et réajouter** le Power-Up (Trello ne recharge pas toujours les capacités sur un tableau déjà ouvert).
 
-Le connecteur enregistre les capacités ci-dessous dans `TrelloPowerUp.initialize()`. La liste canonique vit dans `components/shared/capabilities.js` et est affichée sous **Paramètres du Cerveau → Débogage** (observation runtime + rappel admin). Six sont **utilisées** ; les autres sont des **stubs** (`[]` / no-op) pour éviter l'erreur console si elles restent cochées dans l'admin :
+Le connecteur enregistre les capacités ci-dessous dans `TrelloPowerUp.initialize()`. La liste canonique vit dans `components/shared/capabilities.js` et est affichée sous **Paramètres de Blue List → Débogage** (observation runtime + rappel admin). Six sont **utilisées** ; les autres sont des **stubs** (`[]` / no-op) pour éviter l'erreur console si elles restent cochées dans l'admin :
 
 | Capacité | Admin | Rôle dans ce Power-Up | Page / UI |
 |----------|:-----:|----------------------|-----------|
 | `card-badges` | **Oui** | Badge dynamique sur la **face** de la carte (pastille de palier + libellé, ex. tâche Critique ou complétée) ; rafraîchissement ~10 s | — |
 | `card-detail-badges` | **Oui** | Badge **Priorité** au dos de la carte ; clic ouvre le modal d'édition | `popup.html` (modal « Définir la priorité ») |
-| `card-back-section` | **Oui** | Section au dos de la carte ; charge `card-open.html` qui **ouvre automatiquement** le modal Cerveau | `card-open.html` → `popup.html` |
-| `board-buttons` | **Oui** | Bouton de tableau **Paramètres du Cerveau** | `settings.html` (popup) |
+| `card-back-section` | **Oui** | Section au dos de la carte ; charge `card-open.html` qui **ouvre automatiquement** le modal Blue List | `card-open.html` → `popup.html` |
+| `board-buttons` | **Oui** | Bouton de tableau **Paramètres de Blue List** | `settings.html` (popup) |
 | `list-sorters` | **Oui** | Entrée **Priorité** dans le menu `…` d'une liste → **Trier par…** (Critique en haut, sans priorité en bas) | — |
 | `on-enable` | **Oui** | Modal d'accueil à l'**activation** du Power-Up sur un tableau | `welcome.html` |
 | `card-buttons` | **Non** | Stub `[]` — la priorité s'ouvre via `card-detail-badges`, pas un bouton sur la face de carte | — |
@@ -54,7 +54,7 @@ Le connecteur enregistre les capacités ci-dessous dans `TrelloPowerUp.initializ
 **À activer (6)** : `card-badges`, `card-detail-badges`, `card-back-section`, `board-buttons`, `list-sorters`, `on-enable`.  
 **À ne pas activer** : `card-buttons`, `list-actions`, `on-disable` (stubs présents si cochées par erreur).
 
-Vérification développeur : **Paramètres du Cerveau → Débogage** liste chaque capacité (Activer / Ne pas activer), indique si le connecteur l’a **observée** (handler appelé), et propose un lien vers [l’admin Power-Up](https://trello.com/power-ups/admin) plus la copie des IDs à cocher. Après un changement de capacités, retirer et réajouter le Power-Up sur le tableau.
+Vérification développeur : **Paramètres de Blue List → Débogage** liste chaque capacité (Activer / Ne pas activer), indique si le connecteur l’a **observée** (handler appelé), et propose un lien vers [l’admin Power-Up](https://trello.com/power-ups/admin) plus la copie des IDs à cocher. Après un changement de capacités, retirer et réajouter le Power-Up sur le tableau.
 
 Dépannage tri / capacités : voir [Trier une colonne par priorité](#trier-une-colonne-par-priorité) et [« Priorité » n'apparaît pas dans *Trier par…*](#priorité-napparaît-pas-dans-trier-par).
 
@@ -64,12 +64,12 @@ Dépannage tri / capacités : voir [Trier une colonne par priorité](#trier-une-
 
 ### Définir une priorité
 
-1. Ouvrir une carte — le modal **Cerveau** s’ouvre automatiquement si l’option est activée (**Paramètres du Cerveau → Affichage** ; sinon badge **Priorité** ou bouton de la section)
+1. Ouvrir une carte — le modal **Blue List** s’ouvre automatiquement si l’option est activée (**Paramètres de Blue List → Affichage** ; sinon badge **Priorité** ou bouton de la section)
 2. Ajuster les curseurs ou toucher un palier sur la barre de chaleur — le badge apparaît sur la carte
 
 ### Infos et guide
 
-**Paramètres du Cerveau** (bouton du tableau) : version déployée, horodatage de build, guide de configuration et **Mon profil**.
+**Paramètres de Blue List** (bouton du tableau) : version déployée, horodatage de build, guide de configuration et **Mon profil**.
 
 ### Effacer une priorité
 
@@ -117,7 +117,7 @@ Lorsqu'un membre modifie la priorité d'une carte (curseurs, palier, état bloqu
 | `components/shared/rest-config.js` → `appKey` | Oui — clé API de [trello.com/power-ups/admin](https://trello.com/power-ups/admin) |
 | Admin → **Allowed origins** | Oui — origine Pages (ex. `https://VOTRE-UTILISATEUR.github.io`) |
 | `index.html` → `TrelloPowerUp.initialize(…, { appKey, appName })` | Oui (automatique si `appKey` est renseigné) |
-| Autorisation OAuth membre (`read,write`) | Oui — une fois par membre via **Paramètres du Cerveau** → **Autoriser Trello** (retour OAuth : `auth-return.html`) |
+| Autorisation OAuth membre (`read,write`) | Oui — une fois par membre via **Paramètres de Blue List** → **Autoriser Trello** (retour OAuth : `auth-return.html`) |
 
 **Limitations**
 

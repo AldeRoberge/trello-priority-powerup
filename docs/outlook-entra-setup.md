@@ -32,7 +32,7 @@ Also:
 ### 1. New app registration
 
 1. Open **Microsoft Entra ID** → **App registrations** → **New registration**.
-2. **Name:** e.g. `Trello Cerveau Outlook`.
+2. **Name:** e.g. `Blue List Outlook`.
 3. **Supported account types:**
   **Accounts in any organizational directory and personal Microsoft accounts**  
    (matches `authority: https://login.microsoftonline.com/common` in the Power-Up).
@@ -112,7 +112,7 @@ If the error JSON looks like this:
 - tenant: **Microsoft Services**
 - identity provider: **live.com**
 
-that is the **Azure Portal** app, not Trello Cerveau. Your personal Microsoft account landed in Microsoft’s shared “Services” tenant, where you cannot create App registrations.
+that is the **Azure Portal** app, not Blue List. Your personal Microsoft account landed in Microsoft’s shared “Services” tenant, where you cannot create App registrations.
 
 **Fix — create (or open) your own directory:**
 

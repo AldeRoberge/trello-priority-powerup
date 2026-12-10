@@ -14,7 +14,7 @@
 #   5 deploy    wrangler deploy + wrangler secret bulk (nothing secret is ever typed on a command line)
 #   6 webhook   registers the Trello webhook and runs the first sync
 #   7 connect   builds a "connection code" (copied to the clipboard) - paste it in the Power-Up
-#               under Paramètres du Cerveau > Google Sheets, or in the Table view.
+#               under Paramètres de Blue List > Google Sheets, or in the Table view.
 #
 # Prerequisites: Node 18+, a Cloudflare account, a Google account, a Trello account.
 # gcloud is installed for you (no admin rights) if missing. `gcloud auth login
@@ -291,7 +291,7 @@ Invoke-Step "trello" "3/7 Trello token + board" {
   $appKey = $Matches[1]
   $vars = Read-DevVars
   if (-not $vars['TRELLO_TOKEN']) {
-    $url = "https://trello.com/1/authorize?expiration=never&scope=read,write&response_type=token&name=Trello%20Cerveau%20Sheet%20Sync&key=$appKey"
+    $url = "https://trello.com/1/authorize?expiration=never&scope=read,write&response_type=token&name=Blue%20List%20Sheet%20Sync&key=$appKey"
     Write-Info "Opening Trello - click Allow, then copy the token shown on the page."
     Start-Process $url
     # Hidden prompt: the token never shows on screen. In this console Ctrl+V is NOT a paste inside a
@@ -472,5 +472,5 @@ if (Test-Path $CodePath) {
 Write-Host "`nDone." -ForegroundColor Green
 Write-Host "  Sheet:  https://docs.google.com/spreadsheets/d/$($State.sheetId)/edit" -ForegroundColor Green
 Write-Host "  Worker: $($State.workerUrl)" -ForegroundColor Green
-Write-Host "Next: in Trello open 'Paramètres du Cerveau' > Google Sheets (or the Table view) and paste the connection code." -ForegroundColor Green
+Write-Host "Next: in Trello open 'Paramètres de Blue List' > Google Sheets (or the Table view) and paste the connection code." -ForegroundColor Green
 Write-Host "Edits in the Sheet reach Trello within about a minute; Trello edits reach the Sheet within seconds." -ForegroundColor Green
