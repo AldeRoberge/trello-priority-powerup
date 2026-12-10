@@ -92,9 +92,10 @@ if ((Capture "gh" @("auth", "status")).Code -ne 0) {
     if ($LASTEXITCODE -ne 0) { Stop-Setup "GitHub sign-in did not finish. Run this again." }
 } else { Ok "already signed in to GitHub" }
 # gh resolves renamed repositories, so this keeps working after the GitHub rename.
-$info = Capture "gh" @("repo", "view", "--json", "nameWithOwner,visibility,viewerPermission", "--jq", '"\(.nameWithOwner) \(.visibility) \(.viewerPermission)"')
-if ($info.Code -ne 0 -or $info.Text.Trim() -notmatch "^(\S+) (\S+) (\S+)$") { Stop-Setup "Could not read the GitHub repository: $($info.Text.Trim())" }
-$repo = $Matches[1]; $visibility = $Matches[2]; $permission = $Matches[3]
+$info = Capture "gh" @("repo", "view", "--json", "nameWithOwner,visibility,viewerPermission")
+if ($info.Code -ne 0) { Stop-Setup "Could not read the GitHub repository: $($info.Text.Trim())" }
+$meta = $info.Text | ConvertFrom-Json
+$repo = $meta.nameWithOwner; $visibility = $meta.visibility; $permission = $meta.viewerPermission
 if ($permission -notin @("ADMIN", "MAINTAIN")) { Stop-Setup "This GitHub account cannot manage secrets on $repo (permission: $permission). Sign in as the repository owner: gh auth logout, then run this again." }
 Ok "can manage $repo ($visibility)"
 
