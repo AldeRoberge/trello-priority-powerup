@@ -557,7 +557,7 @@
               openSection: section || 'overview'
             }).catch(function (err) {
               if (window.TpDebug) TpDebug.error('cardOpen', 'modal.jump', err);
-              else console.error('Cerveau modal open failed', err);
+              else console.error('Blue List modal open failed', err);
             });
           },
           onAction: function (actionId, payload) {
@@ -618,7 +618,7 @@
               },
               function (err) {
                 if (window.TpDebug) TpDebug.error('cardOpen', 'modal.auto', err);
-                else console.error('Cerveau auto-open failed', err);
+                else console.error('Blue List auto-open failed', err);
                 resize(t);
               }
             );

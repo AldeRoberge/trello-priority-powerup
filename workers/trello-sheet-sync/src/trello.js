@@ -94,6 +94,6 @@ export function setCategory(env, cardId, fieldId, text) {
 export async function ensureWebhook(env, callbackURL) {
   const hooks = await call(env, `/tokens/${env.TRELLO_TOKEN}/webhooks`);
   if (hooks.some((h) => h.callbackURL === callbackURL && h.idModel === env.TRELLO_BOARD_ID)) return 'exists';
-  await call(env, '/webhooks', 'POST', { callbackURL, idModel: env.TRELLO_BOARD_ID, description: 'Cerveau Sheet sync' });
+  await call(env, '/webhooks', 'POST', { callbackURL, idModel: env.TRELLO_BOARD_ID, description: 'Blue List Sheet sync' });
   return 'created';
 }

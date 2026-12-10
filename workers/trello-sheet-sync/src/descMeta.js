@@ -1,4 +1,4 @@
-// Mirror of components/shared/desc-meta.js: Cerveau hides its metadata at the end of the card
+// Mirror of components/shared/desc-meta.js: Blue List hides its metadata at the end of the card
 // description; the Sheet only ever shows/edits the visible part.
 
 const LEGACY_MARK = /\n\n\[[a-zA-Z0-9_-]+\]:/;

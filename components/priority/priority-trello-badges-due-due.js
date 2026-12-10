@@ -728,7 +728,7 @@ var S = (global.PriorityTrelloParts = global.PriorityTrelloParts || {});
   }
 
   /**
-   * Plugin-data scope for the active card: explicit cardId arg (board → Cerveau
+   * Plugin-data scope for the active card: explicit cardId arg (board → Blue List
    * modal) or the literal 'card' when the iframe already has card context.
    */
   async function cardPluginScope(t) {

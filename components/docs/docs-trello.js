@@ -9,7 +9,7 @@
  * They stay visible (and restorable / deletable) in Trello's "Archived items".
  *
  * A task is also a document: the open board card itself. Its title is the card name and its body is
- * the visible description. Hidden Cerveau keys (Outlook id, lieu, …) stay in the same description;
+ * the visible description. Hidden Blue List keys (Outlook id, lieu, …) stay in the same description;
  * a `docrev` key in that block detects a newer save. Task cards are never packed with the document
  * meta block, which would drop those keys.
  *
@@ -632,7 +632,7 @@
     };
   }
 
-  /** Writes the visible description and keeps the hidden Cerveau block on the task card. */
+  /** Writes the visible description and keeps the hidden Blue List block on the task card. */
   async function saveCardDesc(t, cardId, visible) {
     var card = need(await ST().trelloRest(t, '/cards/' + enc(cardId) + '?fields=desc'));
     var next = joinVisible(card && card.desc, visible);

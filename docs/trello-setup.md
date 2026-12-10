@@ -43,7 +43,7 @@ Le connecteur enregistre les capacités ci-dessous dans `TrelloPowerUp.initializ
 |----------|:-----:|----------------------|-----------|
 | `card-badges` | **Oui** | Badge dynamique sur la **face** de la carte (pastille de palier + libellé, ex. tâche Critique ou complétée) ; rafraîchissement ~10 s | — |
 | `card-detail-badges` | **Oui** | Badge **Priorité** au dos de la carte ; clic ouvre le modal d'édition | `popup.html` (modal « Définir la priorité ») |
-| `card-back-section` | **Oui** | Section au dos de la carte ; charge `card-open.html` qui **ouvre automatiquement** le modal Cerveau | `card-open.html` → `popup.html` |
+| `card-back-section` | **Oui** | Section au dos de la carte ; charge `card-open.html` qui **ouvre automatiquement** le modal Blue List | `card-open.html` → `popup.html` |
 | `board-buttons` | **Oui** | Bouton de tableau **Paramètres de Blue List** | `settings.html` (popup) |
 | `list-sorters` | **Oui** | Entrée **Priorité** dans le menu `…` d'une liste → **Trier par…** (Critique en haut, sans priorité en bas) | — |
 | `on-enable` | **Oui** | Modal d'accueil à l'**activation** du Power-Up sur un tableau | `welcome.html` |

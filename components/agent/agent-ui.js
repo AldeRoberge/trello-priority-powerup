@@ -1,5 +1,5 @@
 /**
- * Chat UI for the Cerveau assistant (card popup + project window).
+ * Chat UI for the Blue List assistant (card popup + project window).
  * Exposes window.AgentUI.mount(cardEl, options).
  *
  * Role: DOM only. All LLM / Trello work goes through PriorityAgent + bridges
