@@ -13,44 +13,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&family=Lexend+Exa:wght@200&display=swap" />
   <link rel="stylesheet" href="./components/landing/landing-story.css" />
-  <noscript><style>.bl-hero, .bl-proofs li { opacity: 1 !important; visibility: visible !important; pointer-events: auto; }</style></noscript>
 </head>
-<body data-scene="0">
-  <canvas id="sky" aria-hidden="true"></canvas>
-  <div class="bl-orbs" aria-hidden="true">
-    <i style="--x:6%;--s:46px;--d:19s;--w:-3s;--y:20%"></i>
-    <i style="--x:17%;--s:90px;--d:26s;--w:-14s;--y:55%"></i>
-    <i style="--x:29%;--s:28px;--d:15s;--w:-8s;--y:12%"></i>
-    <i style="--x:41%;--s:64px;--d:23s;--w:-19s;--y:70%"></i>
-    <i style="--x:55%;--s:36px;--d:17s;--w:-5s;--y:40%"></i>
-    <i style="--x:66%;--s:110px;--d:29s;--w:-22s;--y:25%"></i>
-    <i style="--x:78%;--s:52px;--d:21s;--w:-11s;--y:62%"></i>
-    <i style="--x:88%;--s:24px;--d:14s;--w:-1s;--y:35%"></i>
-    <i style="--x:94%;--s:74px;--d:25s;--w:-16s;--y:80%"></i>
-  </div>
+<body>
+  <canvas class="bl-layer" id="c-sky" aria-hidden="true"></canvas>
+  <canvas class="bl-layer" id="c-motion" aria-hidden="true"></canvas>
+  <canvas class="bl-layer" id="c-struct" aria-hidden="true"></canvas>
+  <canvas class="bl-layer" id="c-pulse" aria-hidden="true"></canvas>
 
   <div class="bl-top">
-    <button type="button" class="bl-chip-btn" id="replay" aria-label="Rejouer" title="Rejouer">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-    </button>
     <button type="button" class="bl-chip-btn" data-set-lang="fr" aria-pressed="true">FR</button>
     <button type="button" class="bl-chip-btn" data-set-lang="en" aria-pressed="false">EN</button>
   </div>
 
   <main>
-    <p class="bl-cap" data-cap="1" aria-hidden="true">
-      <span data-lang="fr">Trop de choses à suivre.</span>
-      <span data-lang="en" hidden>Too much to keep track of.</span>
-    </p>
-    <p class="bl-cap" data-cap="2" aria-hidden="true">
-      <span data-lang="fr">Dégagez ce qui bloque.</span>
-      <span data-lang="en" hidden>Clear what blocks you.</span>
-    </p>
-    <p class="bl-cap" data-cap="3" aria-hidden="true">
-      <span data-lang="fr">Tout au même endroit.</span>
-      <span data-lang="en" hidden>Everything in one place.</span>
-    </p>
-
     <section class="bl-hero">
       <h1 id="brandName">Blue List</h1>
       <p class="bl-tag">
@@ -61,11 +36,10 @@
         <a class="bl-btn bl-btn--primary" href="./config.html">
           <span data-lang="fr">Installer</span><span data-lang="en" hidden>Install</span>
         </a>
-        <a class="bl-btn" href="https://github.com/AldeRoberge/trello-priority-powerup" rel="noopener">GitHub</a>
+        <a class="bl-btn" href="https://github.com/AldeRoberge/trello-priority-powerup" rel="noopener"><span>GitHub</span></a>
       </div>
     </section>
 
-    <div class="bl-wave">
     <ul class="bl-proofs">
       <li><span data-lang="fr">Vos données dans votre Google Drive</span><span data-lang="en" hidden>Your data in your Google Drive</span></li>
       <li><span data-lang="fr">Code source ouvert</span><span data-lang="en" hidden>Fully open source</span></li>
@@ -73,7 +47,6 @@
       <li><span data-lang="fr">Sauvegardes et exports multiples</span><span data-lang="en" hidden>Always backed up, several exports</span></li>
       <li><span data-lang="fr">Kanban, Gantt, calendrier, mindmap</span><span data-lang="en" hidden>Kanban, Gantt, calendar, mindmap</span></li>
     </ul>
-    </div>
   </main>
 
   <script>
@@ -87,9 +60,6 @@
         document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
           btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-lang') === next));
         });
-        var replay = document.getElementById('replay');
-        replay.title = next === 'en' ? 'Replay' : 'Rejouer';
-        replay.setAttribute('aria-label', replay.title);
       }
       document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -104,7 +74,7 @@
       setLang(lang);
     })();
   </script>
-  <script src="./components/landing/landing-shader.js"></script>
-  <script src="./components/landing/landing-story.js"></script>
+  <script src="./components/landing/landing-scene.js"></script>
+  <script src="./components/landing/landing-pylon.js"></script>
 </body>
 </html>
