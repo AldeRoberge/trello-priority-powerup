@@ -44,7 +44,8 @@ main {
   position: fixed; inset: 0; z-index: 5;
   display: flex; flex-direction: column; align-items: center;
   text-align: center;
-  padding: clamp(24px, 5vh, 48px) 20px clamp(24px, 5vh, 56px);
+  /* The bottom padding keeps the proofs above the grass. */
+  padding: clamp(24px, 5vh, 48px) 20px clamp(40px, 11vh, 110px);
   pointer-events: none;
 }
 

@@ -11,6 +11,7 @@ A good landing page in the Frutiger Aero style (grass, blue sky, electricity, co
 - [x] owner picks one (2, Pylon sky)
 - [x] move it into `components/landing/`, keep the FR/EN toggle
 - [x] phone layout: pylon no longer runs behind the title
+- [x] "keep going": taller grass band that sways (top layer), 30 fps cap, softer mindmap pulses, live site checked
 - [x] changelog line
 - [x] checks pass; committed; on `main`
 

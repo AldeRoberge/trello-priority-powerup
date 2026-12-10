@@ -141,7 +141,26 @@
       });
     }
 
+    // Grass band: a darker back row, then a taller bright front row.
+    var gr = rng(7);
+    var blades = [];
+    [
+      { hMin: 0.03, hMax: 0.085, step: 5, col: ['#2c8f22', '#3aa52c', '#258a1e'] },
+      { hMin: 0.05, hMax: 0.13, step: 8, col: ['#5fd23e', '#7de35a', '#4cc23a', '#9bee6e'] }
+    ].forEach(function (row) {
+      for (var x = -8; x < W + 8; x += row.step * (0.6 + gr() * 0.8)) {
+        var h = lerp(row.hMin, row.hMax, gr()) * H;
+        blades.push({
+          x: x, h: h, w: 2.2 + h * 0.022,
+          bend: (gr() - 0.4) * h * 0.35,
+          ph: gr() * 6.28,
+          col: row.col[Math.floor(gr() * row.col.length)]
+        });
+      }
+    });
+
     return {
+      blades: blades,
       m: m,
       k: Math.max(0.6, Math.min(1.4, m / 900)),
       sun: sun,

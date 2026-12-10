@@ -100,26 +100,18 @@
   }
 
   // Grass blade tips along the bottom edge
-  function drawGrass(ctx, r) {
-    var rows = [
-      { hMin: 14, hMax: 44, step: 6, col: ['#2c8f22', '#3aa52c'] },
-      { hMin: 30, hMax: 78, step: 9, col: ['#5fd23e', '#7de35a', '#4cc23a'] }
-    ];
-    ctx.globalAlpha = 0.92;
-    rows.forEach(function (row) {
-      for (var x = -6; x < W + 6; x += row.step * (0.6 + r() * 0.8)) {
-        var h = lerp(row.hMin, row.hMax, r());
-        var bend = (r() - 0.4) * row.hMax * 0.5;
-        ctx.fillStyle = row.col[Math.floor(r() * row.col.length)];
-        ctx.beginPath();
-        ctx.moveTo(x - 2.6, H + 4);
-        ctx.quadraticCurveTo(x - 1.2 + bend * 0.15, H + 4 - h * 0.55, x + bend, H - h);
-        ctx.quadraticCurveTo(x + 1.6 + bend * 0.15, H + 4 - h * 0.5, x + 3.2, H + 4);
-        ctx.closePath();
-        ctx.fill();
-      }
+  function drawGrass(ctx, t) {
+    S.blades.forEach(function (b) {
+      // Wind: a slow wave travelling along the ground bends each tip.
+      var tip = b.bend + Math.sin(t * 1.1 + b.x * 0.012 + b.ph) * b.h * 0.12;
+      ctx.fillStyle = b.col;
+      ctx.beginPath();
+      ctx.moveTo(b.x - b.w, H + 4);
+      ctx.quadraticCurveTo(b.x - b.w * 0.4 + tip * 0.2, H + 4 - b.h * 0.55, b.x + tip, H - b.h);
+      ctx.quadraticCurveTo(b.x + b.w * 0.6 + tip * 0.2, H + 4 - b.h * 0.5, b.x + b.w * 1.2, H + 4);
+      ctx.closePath();
+      ctx.fill();
     });
-    ctx.globalAlpha = 1;
   }
 
   // Structures and static line work
@@ -166,8 +158,6 @@
       ctx.lineWidth = 1.1;
       ctx.stroke();
     });
-
-    drawGrass(ctx, rng(7));
   }
 
   function cloud(ctx, x, y, s, a) {
@@ -282,7 +272,7 @@
       }
       ctx.shadowColor = '#7fe0ff';
       ctx.shadowBlur = 8;
-      ctx.strokeStyle = 'rgba(200, 245, 255, 0.85)';
+      ctx.strokeStyle = 'rgba(200, 245, 255, 0.6)';
       ctx.lineWidth = 1.4;
       ctx.stroke();
     });
@@ -296,6 +286,9 @@
       ctx.arc(p.x, p.y, 3 + 20 * ph, 0, Math.PI * 2);
       ctx.stroke();
     });
+
+    // Grass is on the top layer so it sways in front of the towers.
+    drawGrass(ctx, t);
   }
 
   function setup() {
@@ -316,12 +309,16 @@
     }
   }
 
+  var lastFrame = 0;
+
   function frame(now) {
     if (!running) return;
+    raf = requestAnimationFrame(frame);
+    if (now - lastFrame < 30) return; // 30 fps is plenty for clouds, pulses and grass
+    lastFrame = now;
     var t = now / 1000;
     drawMotion(t);
     drawPulses(t);
-    raf = requestAnimationFrame(frame);
   }
 
   function start() {
