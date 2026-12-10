@@ -4,13 +4,13 @@
 <!--
              (\     /)
              ( \___/ )
-              (='.'=)    Trello Cerveau
+              (='.'=)    Blue List
               (")_(")
 -->
-<script>(function(){try{var m="font-family:'JetBrains Mono',Consolas,monospace;white-space:pre;",o=m+"color:#e08a4f;font-weight:bold;";console.log("%c             (\\     /)",m);console.log("%c             ( \\___/ )",m);console.log("%c              (='.'=)%c    Trello Cerveau",m,o);console.log('%c              (")_(")',m);}catch(e){}})();</script>
+<script>(function(){try{var m="font-family:'JetBrains Mono',Consolas,monospace;white-space:pre;",o=m+"color:#e08a4f;font-weight:bold;";console.log("%c             (\\     /)",m);console.log("%c             ( \\___/ )",m);console.log("%c              (='.'=)%c    Blue List",m,o);console.log('%c              (")_(")',m);}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trello Cerveau</title>
+  <title>Blue List</title>
   <script src="https://p.trellocdn.com/power-up.min.js"></script>
   <script src="./components/shared/brand.js"></script>
   <script src="./components/shared/setup-i18n.js"></script>
@@ -118,8 +118,8 @@
 <body>
   <div id="landing" class="tp-landing" hidden>
     <div class="tp-landing-card">
-      <img id="brandLogo" class="tp-landing-logo" src="./assets/icon.png" alt="Trello Cerveau" width="72" height="72" />
-      <h1 class="tp-title" id="brandTitle">Trello Cerveau</h1>
+      <img id="brandLogo" class="tp-landing-logo" src="./assets/icon.png" alt="Blue List" width="72" height="72" />
+      <h1 class="tp-title" id="brandTitle">Blue List</h1>
       <p class="tp-subtitle" id="brandTagline">Power-Up Trello</p>
       <p class="tp-version-label" data-i18n="versionLabel">Version déployée</p>
 
@@ -411,7 +411,7 @@
           ? PriorityBrand.getAppName()
           : null) ||
         (window.PriorityRestConfig && PriorityRestConfig.appName) ||
-        'Trello Cerveau';
+        'Blue List';
       var title = focusProgress
         ? 'Définir le progrès'
         : focusObjectif
@@ -433,7 +433,7 @@
       });
     }
 
-    // "Trello Cerveau · mis à jour il y a …" for a title bar; the plain name when the build time is unknown.
+    // "Blue List · mis à jour il y a …" for a title bar; the plain name when the build time is unknown.
     function appTitleWithAge(t, appName) {
       if (!window.BuildVersion || typeof BuildVersion.titleWithAge !== 'function') {
         return Promise.resolve(appName);
@@ -538,7 +538,7 @@
           });
       }, 'card-detail-badges'),
 
-      // Opens Cerveau when the card back is shown (iframe loads → modal).
+      // Opens Blue List when the card back is shown (iframe loads → modal).
       // Enable `card-back-section` in Power-Up admin. Guard in card-open.html
       // avoids reopen loops when pluginData refreshes the section while the modal is open.
       'card-back-section': trackCapability('card-back-section', function (t) {
@@ -547,7 +547,7 @@
             ? PriorityBrand.getAppName()
             : null) ||
           (window.PriorityRestConfig && PriorityRestConfig.appName) ||
-          'Trello Cerveau';
+          'Blue List';
         var sectionUrl =
           typeof t.signUrl === 'function'
             ? t.signUrl('./card-open.html')
@@ -588,7 +588,7 @@
                 title:
                   (window.PriorityBrand && typeof PriorityBrand.getAppName === 'function'
                     ? PriorityBrand.getAppName()
-                    : null) || 'Trello Cerveau',
+                    : null) || 'Blue List',
                 url: PriorityTrello.pageUrl('./welcome.html'),
                 height: 520,
                 fullscreen: false,
@@ -627,7 +627,7 @@
             text: label,
             callback: function(t) {
               // Same tabbed full-screen modal as the views (cogwheel at the top right of the strip).
-              return openView(t, 'settings', 'Paramètres du Cerveau');
+              return openView(t, 'settings', 'Paramètres de Blue List');
             },
           },
           {
@@ -690,7 +690,7 @@
         }
         // Button label shows when the deployed build was last updated, so it is
         // obvious whether Trello is running the latest version.
-        var baseName = 'Cerveau';
+        var baseName = 'Blue List';
         if (!window.BuildVersion || typeof BuildVersion.fetchBuiltAt !== 'function') {
           return buttonsFor(baseName);
         }

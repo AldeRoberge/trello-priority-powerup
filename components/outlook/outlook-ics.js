@@ -9,9 +9,9 @@
   function brandName() {
     var brand = global.PriorityBrand;
     if (brand && typeof brand.getAppName === 'function') {
-      return brand.getAppName() || 'Trello Cerveau';
+      return brand.getAppName() || 'Blue List';
     }
-    return (brand && brand.appName) || 'Trello Cerveau';
+    return (brand && brand.appName) || 'Blue List';
   }
 
   function pad2(n) {

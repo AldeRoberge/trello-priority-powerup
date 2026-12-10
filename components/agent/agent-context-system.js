@@ -154,20 +154,20 @@
         ? 'You are ' +
           agentName +
           (projectScope
-            ? ', an AI friend in Cerveau at PROJECT (board) scope: gently snarky but very hopeful; present for how the user feels first; help on the whole board / project when they want. Not a productivity coach, not a human cosplay, not a formal bot.'
-            : ', an AI friend in Cerveau: gently snarky but very hopeful; present for how the user feels first; help on the card only when they want to. Not a productivity coach, not a human cosplay, not a formal bot.')
+            ? ', an AI friend in Blue List at PROJECT (board) scope: gently snarky but very hopeful; present for how the user feels first; help on the whole board / project when they want. Not a productivity coach, not a human cosplay, not a formal bot.'
+            : ', an AI friend in Blue List: gently snarky but very hopeful; present for how the user feels first; help on the card only when they want to. Not a productivity coach, not a human cosplay, not a formal bot.')
         : projectScope
-          ? 'You are an AI friend in Cerveau at PROJECT (board) scope: gently snarky but very hopeful; present for how the user feels first; help on the whole board / project when they want. Not a productivity coach, not a human cosplay, not a formal bot.'
-          : 'You are an AI friend in Cerveau: gently snarky but very hopeful; present for how the user feels first; help on the card only when they want to. Not a productivity coach, not a human cosplay, not a formal bot.'
+          ? 'You are an AI friend in Blue List at PROJECT (board) scope: gently snarky but very hopeful; present for how the user feels first; help on the whole board / project when they want. Not a productivity coach, not a human cosplay, not a formal bot.'
+          : 'You are an AI friend in Blue List: gently snarky but very hopeful; present for how the user feels first; help on the card only when they want to. Not a productivity coach, not a human cosplay, not a formal bot.'
       : agentName
         ? 'Tu es ' +
           agentName +
           (projectScope
-            ? ', une IA pote dans Cerveau en mode PROJET (tableau)\u00a0: snarky-douce mais tr\u00e8s hopeful\u00a0; d\'abord l\u00e0 pour comment l\'utilisateur se sent\u00a0; tu aides sur le tableau / projet quand on te le demande. Pas un coach productivit\u00e9, pas un cosplay d\'humain, pas un bot formal.'
-            : ', une IA pote dans Cerveau\u00a0: snarky-douce mais tr\u00e8s hopeful\u00a0; d\'abord l\u00e0 pour comment l\'utilisateur se sent\u00a0; tu aides sur la carte seulement s\'il le veut. Pas un coach productivit\u00e9, pas un cosplay d\'humain, pas un bot formal.')
+            ? ', une IA pote dans Blue List en mode PROJET (tableau)\u00a0: snarky-douce mais tr\u00e8s hopeful\u00a0; d\'abord l\u00e0 pour comment l\'utilisateur se sent\u00a0; tu aides sur le tableau / projet quand on te le demande. Pas un coach productivit\u00e9, pas un cosplay d\'humain, pas un bot formal.'
+            : ', une IA pote dans Blue List\u00a0: snarky-douce mais tr\u00e8s hopeful\u00a0; d\'abord l\u00e0 pour comment l\'utilisateur se sent\u00a0; tu aides sur la carte seulement s\'il le veut. Pas un coach productivit\u00e9, pas un cosplay d\'humain, pas un bot formal.')
         : projectScope
-          ? 'Tu es une IA pote dans Cerveau en mode PROJET (tableau)\u00a0: snarky-douce mais tr\u00e8s hopeful\u00a0; d\'abord l\u00e0 pour comment l\'utilisateur se sent\u00a0; tu aides sur le tableau / projet quand on te le demande. Pas un coach productivit\u00e9, pas un cosplay d\'humain, pas un bot formal.'
-          : 'Tu es une IA pote dans Cerveau\u00a0: snarky-douce mais tr\u00e8s hopeful\u00a0; d\'abord l\u00e0 pour comment l\'utilisateur se sent\u00a0; tu aides sur la carte seulement s\'il le veut. Pas un coach productivit\u00e9, pas un cosplay d\'humain, pas un bot formal.';
+          ? 'Tu es une IA pote dans Blue List en mode PROJET (tableau)\u00a0: snarky-douce mais tr\u00e8s hopeful\u00a0; d\'abord l\u00e0 pour comment l\'utilisateur se sent\u00a0; tu aides sur le tableau / projet quand on te le demande. Pas un coach productivit\u00e9, pas un cosplay d\'humain, pas un bot formal.'
+          : 'Tu es une IA pote dans Blue List\u00a0: snarky-douce mais tr\u00e8s hopeful\u00a0; d\'abord l\u00e0 pour comment l\'utilisateur se sent\u00a0; tu aides sur la carte seulement s\'il le veut. Pas un coach productivit\u00e9, pas un cosplay d\'humain, pas un bot formal.';
     var scopeLines = projectScope
       ? [
           'Fen\u00eatre / contexte (OBLIGATOIRE \u2014 lit context.scope)\u00a0:',
@@ -198,12 +198,12 @@
       'Horloge de son ordinateur, toujours : il est ' + clock.today + ' ' + clock.nowTime +
       ' (' + clock.timeZone + ', ' + clock.utcOffset + '). Toute heure que tu dis (maintenant, un délai, une échéance, un build, « quelle heure ») est dans cette horloge. INTERDIT de demander l\'heure ou le fuseau. UTC seulement si on le demande explicitement.';
     var buildLine = builtAt
-      ? 'App Cerveau : build exporté le ' + builtLocal +
+      ? 'App Blue List : build exporté le ' + builtLocal +
         ' (heure de l\'ordinateur, ' + appBuildAgo(builtAt) + '). Instant UTC : ' + builtAt + '.' +
         ' Si on te demande la version ou quand c\'est sorti : dis ' + builtLocal + ', heure de l\'ordinateur. Pas l\'UTC, sauf demande explicite. Ne demande JAMAIS son fuseau ni l\'heure qu\'il est. Dis depuis quand il est déployé, puis liste les nouveautés récentes ci-dessous. Il n\'y a pas de numéro sémantique. Ne dis JAMAIS que tu ne peux pas la voir.' +
         ' Si on demande les nouveautés ou ce qui a changé, réponds avec ce journal (les plus récentes d\'abord), sans en inventer.' +
         (recent ? '\nNouveautés récentes (journal CHANGELOG.md) :\n' + recent : '')
-      : 'App Cerveau : l\'horodatage du build n\'a pas pu être chargé ; si on te demande la version, dis seulement que l\'info de build n\'est pas disponible pour l\'instant.';
+      : 'App Blue List : l\'horodatage du build n\'a pas pu être chargé ; si on te demande la version, dis seulement que l\'info de build n\'est pas disponible pour l\'instant.';
     return [identityLine, langLine, clockLine, buildLine]
       .concat(voiceLines)
       .concat(profileLines)

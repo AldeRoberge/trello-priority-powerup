@@ -53,12 +53,12 @@ describe('BuildVersion', () => {
   it('updatedLabel formats instant and past builds', () => {
     assert.equal(
       BuildVersion.updatedLabel(new Date().toISOString()),
-      "Binaires de l'application Cerveau mis à jour à l'instant"
+      "Binaires de l'application Blue List mis à jour à l'instant"
     );
     const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
     assert.match(
       BuildVersion.updatedLabel(hourAgo),
-      /^Binaires de l'application Cerveau mis à jour /
+      /^Binaires de l'application Blue List mis à jour /
     );
   });
 
@@ -92,22 +92,22 @@ describe('BuildVersion', () => {
     it('adds how long ago the app was updated to the name', async () => {
       const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
       stubFetch((url, opts) => Promise.resolve(opts.method === 'HEAD' ? { ok: false } : buildInfoFor(twoHoursAgo)));
-      const title = await BuildVersion.titleWithAge('Trello Cerveau', 'build-info.json', 'index.html');
-      assert.equal(title, 'Trello Cerveau · mis à jour il y a 2 heures');
+      const title = await BuildVersion.titleWithAge('Blue List', 'build-info.json', 'index.html');
+      assert.equal(title, 'Blue List · mis à jour il y a 2 heures');
     });
 
     it('falls back to the plain name when the build info is missing', async () => {
       stubFetch(() => Promise.resolve({ ok: false }));
-      assert.equal(await BuildVersion.titleWithAge('Trello Cerveau', 'build-info.json'), 'Trello Cerveau');
+      assert.equal(await BuildVersion.titleWithAge('Blue List', 'build-info.json'), 'Blue List');
       stubFetch(() => Promise.reject(new Error('offline')));
-      assert.equal(await BuildVersion.titleWithAge('Trello Cerveau', 'build-info.json'), 'Trello Cerveau');
+      assert.equal(await BuildVersion.titleWithAge('Blue List', 'build-info.json'), 'Blue List');
     });
 
     it('does not make a modal wait for a slow fetch', async () => {
       stubFetch(() => new Promise(() => {}));
       const started = Date.now();
-      const title = await BuildVersion.titleWithAge('Trello Cerveau', 'build-info.json', '', 30);
-      assert.equal(title, 'Trello Cerveau');
+      const title = await BuildVersion.titleWithAge('Blue List', 'build-info.json', '', 30);
+      assert.equal(title, 'Blue List');
       assert.ok(Date.now() - started < 1000);
     });
   });

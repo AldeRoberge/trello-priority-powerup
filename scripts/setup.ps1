@@ -59,7 +59,7 @@ Ok "Connecté à GitHub en tant que $login"
 
 # 2. Choices ------------------------------------------------------------------
 Step 2 'Vos choix'
-if (-not $AppName) { $AppName = Ask "Nom de l'application" 'Trello Cerveau' }
+if (-not $AppName) { $AppName = Ask "Nom de l'application" 'Blue List' }
 if (-not $Repo)    { $Repo    = Ask 'Nom du dépôt GitHub' 'trello-priority-powerup' }
 if (-not $Owner)   { $Owner   = $login }
 if ($Owner -ne $login) {

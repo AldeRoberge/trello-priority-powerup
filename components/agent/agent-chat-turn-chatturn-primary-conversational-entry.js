@@ -216,7 +216,7 @@ var S = (global.PriorityAgentParts = global.PriorityAgentParts || {});
       {
         role: 'system',
         content: [
-          'Tu sugg\u00e8res des questions ou intentions pour l\'assistant Cerveau.',
+          'Tu sugg\u00e8res des questions ou intentions pour l\'assistant Blue List.',
           'R\u00e9ponds UNIQUEMENT avec JSON\u00a0: {"suggestions":["Quelle est la priorit\u00e9?","D\u00e9finir une \u00e9ch\u00e9ance"]}',
           '2 \u00e0 4 formulations courtes en fran\u00e7ais, ancr\u00e9es dans le contexte.',
           'INTERDIT\u00a0: placeholders comme "..." ou "\u2026"\u00a0; chaque entr\u00e9e doit \u00eatre un vrai texte cliquable.',

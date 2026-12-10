@@ -15,7 +15,7 @@
       } catch (e) {}
     })();
   </script>
-  <title>Paramètres du Cerveau</title>
+  <title>Paramètres de Blue List</title>
   <script src="https://p.trellocdn.com/power-up.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
   <script src="./components/shared/brand.js"></script>
@@ -362,7 +362,7 @@
       <p class="tp-color-scheme-hint" style="margin-top:14px">À l’ouverture d’une carte Trello</p>
       <label class="tp-statut-toggle">
         <input type="checkbox" id="autoOpenCerveauToggle" />
-        <span>Ouvrir automatiquement l’éditeur Cerveau</span>
+        <span>Ouvrir automatiquement l’éditeur Blue List</span>
       </label>
     </div>
   </details>
@@ -1974,7 +1974,7 @@
       var guideTitle =
         (window.PriorityBrand && typeof PriorityBrand.getAppName === 'function'
           ? PriorityBrand.getAppName()
-          : null) || 'Trello Cerveau';
+          : null) || 'Blue List';
       t.modal({
         title: guideTitle,
         url: PriorityTrello.pageUrl('./welcome.html'),

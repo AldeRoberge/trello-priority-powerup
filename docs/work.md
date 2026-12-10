@@ -1,6 +1,6 @@
-# /work : le Cerveau sans Trello
+# /work : Blue List sans Trello
 
-`https://alderoberge.com/work/` ouvre les vues du Cerveau directement (Dashboard, Tableau, Kanban, Gantt, Mindmap, Documents...), sans ouvrir Trello, la carte puis le Power-Up. Même principe que `/storage` : un Worker Cloudflare sur une route du domaine, connexion Google, seules les adresses autorisées entrent.
+`https://alderoberge.com/work/` ouvre les vues de Blue List directement (Dashboard, Tableau, Kanban, Gantt, Mindmap, Documents...), sans ouvrir Trello, la carte puis le Power-Up. Même principe que `/storage` : un Worker Cloudflare sur une route du domaine, connexion Google, seules les adresses autorisées entrent.
 
 ## Comment ça marche
 

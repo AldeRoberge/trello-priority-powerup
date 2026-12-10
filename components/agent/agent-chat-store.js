@@ -517,7 +517,7 @@
     };
 
     var system = [
-      'Tu es l\'assistant Cerveau en mode INTERVIEW premi\u00e8re ouverture.',
+      'Tu es l\'assistant Blue List en mode INTERVIEW premi\u00e8re ouverture.',
       profileLanguageInstruction(
         context && context.profile,
         detectMessageLanguage(userText)

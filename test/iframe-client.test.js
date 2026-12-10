@@ -26,7 +26,7 @@ describe('iframe client options', () => {
       appKey: 'test-key',
       appAuthor: 'Test Author',
     };
-    global.PriorityBrand = { appName: 'Cerveau', appAuthor: 'Brand Author' };
+    global.PriorityBrand = { appName: 'Blue List', appAuthor: 'Brand Author' };
     const opts = PT.iframeClientOptions();
     assert.equal(opts.useADSTokens, false);
     assert.equal(opts.appKey, 'test-key');
