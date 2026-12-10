@@ -64,14 +64,17 @@ function Read-SecretText([string]$prompt) {
 }
 
 # Cloudflare API call; returns the parsed response, or $null (with a warning) when Cloudflare refuses.
-function Invoke-Cf([string]$method, [string]$path, $body = $null) {
+function Invoke-Cf([string]$method, [string]$path, $body = $null, [switch]$quiet) {
     $req = @{ Uri = "https://api.cloudflare.com/client/v4$path"; Method = $method; Headers = @{ Authorization = "Bearer $script:token" }; ContentType = "application/json" }
     if ($null -ne $body) { $req.Body = ($body | ConvertTo-Json -Depth 10 -Compress) }
     try { return Invoke-RestMethod @req }
     catch {
-        $detail = ""
-        try { $detail = (New-Object IO.StreamReader($_.Exception.Response.GetResponseStream())).ReadToEnd() } catch { $detail = $_.Exception.Message }
-        Warn "Cloudflare refused $method $path : $detail"
+        $detail = $_.Exception.Message
+        $script:cfStatus = 0
+        try { $script:cfStatus = [int]$_.Exception.Response.StatusCode } catch { }
+        try { $detail = (New-Object IO.StreamReader($_.Exception.Response.GetResponseStream())).ReadToEnd() } catch { }
+        $script:cfError = "HTTP $($script:cfStatus) $detail"
+        if (-not $quiet) { Warn "Cloudflare refused $method $path : $($script:cfError)" }
         return $null
     }
 }
@@ -203,6 +206,8 @@ if ($script:token) {
     $targets = @(
         @{ Domain = "bluelist.io"; Names = @("www"); Expression = '(http.host eq "www.bluelist.io")' }
     ) + @($redirectDomains | ForEach-Object { @{ Domain = $_; Names = @("@", "www"); Expression = "true" } })
+    $redirectFailed = @()
+    $skipRedirects = $false
     foreach ($t in $targets) {
         $id = $zoneIds[$t.Domain]
         if (-not $id) { Warn "skipping $($t.Domain): not on Cloudflare yet. Run this script again once it is."; continue }
@@ -221,9 +226,22 @@ if ($script:token) {
             action = "redirect"
             action_parameters = @{ from_value = @{ status_code = 301; preserve_query_string = $true; target_url = @{ expression = "concat(`"https://$main`", http.request.uri.path)" } } }
         }
-        $put = Invoke-Cf "PUT" "/zones/$id/rulesets/phases/http_request_dynamic_redirect/entrypoint" @{ rules = @($rule) }
+        $put = $null
+        for ($attempt = 1; $attempt -le 3 -and -not $put -and -not $skipRedirects; $attempt++) {
+            $put = Invoke-Cf "PUT" "/zones/$id/rulesets/phases/http_request_dynamic_redirect/entrypoint" @{ rules = @($rule) } -quiet
+            if ($put) { break }
+            if ($script:cfStatus -notin @(401, 403)) { Warn "Redirect for $($t.Domain) failed: $($script:cfError)"; break }
+            # The token lacks the redirect permission. Editing a token keeps its value, so nothing needs pasting again.
+            Warn "The token is missing the redirect permission (attempt $attempt of 3)."
+            Write-Host "   The token page opens. Open bluelist-deploy > Edit, add the permission Zone / Single Redirect / Edit"
+            Write-Host "   (also called Dynamic Redirect or Zone Rulesets in some dashboards), then Continue to summary > Update token."
+            Start-Process "https://dash.cloudflare.com/profile/api-tokens"
+            $reply = (Read-Host "   Press Enter once saved, or type skip to continue without redirects").Trim().ToLower()
+            if ($reply -eq "skip") { $skipRedirects = $true; break }
+            Start-Sleep -Seconds 3
+        }
         if ($put) { Ok "$($t.Domain): redirects to https://$main (301)" }
-        else { Warn "Could not save the redirect for $($t.Domain). Check the token has Zone / Single Redirect / Edit." }
+        else { $redirectFailed += $t.Domain; Warn "No redirect saved for $($t.Domain). Run .setup-bluelist.bat again after fixing the token; finished steps are skipped." }
     }
     $script:token = $null
     if ($pending.Count -gt 0) { Warn "Not finished for: $($pending -join ', '). Fix the note above, then run this script again." }
