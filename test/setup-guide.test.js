@@ -28,9 +28,9 @@ describe('SetupGuide', () => {
 
   it('derives the Pages and connector URLs', () => {
     const u = SG.urls({ owner: 'Foo', repo: 'bar' });
-    assert.equal(u.connectorUrl, 'https://foo.github.io/bar/index.html');
+    assert.equal(u.connectorUrl, 'https://foo.github.io/bar/connector.html');
     assert.equal(u.repoUrl, 'https://github.com/Foo/bar');
-    assert.equal(SG.urls({ owner: 'foo', repo: 'foo.github.io' }).connectorUrl, 'https://foo.github.io/index.html');
+    assert.equal(SG.urls({ owner: 'foo', repo: 'foo.github.io' }).connectorUrl, 'https://foo.github.io/connector.html');
   });
 
   it('quotes shell arguments safely', () => {

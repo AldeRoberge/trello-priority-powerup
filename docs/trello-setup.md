@@ -29,8 +29,8 @@ Après le déploiement GitHub Pages, enregistrez ou mettez à jour le Power-Up s
 
 1. **Create new Power-Up** (ou ouvrir le Power-Up existant).
 2. Onglet **Basic information** / informations principales :
-   - **Iframe connector URL** : `https://VOTRE-UTILISATEUR.github.io/trello-priority-powerup/index.html`  
-     Doit pointer vers `index.html` à la racine du site déployé (connecteur chargé par Trello dans une iframe).
+   - **Iframe connector URL** : `https://VOTRE-UTILISATEUR.github.io/trello-priority-powerup/connector.html`  
+     Doit pointer vers `connector.html` à la racine du site déployé (connecteur chargé par Trello dans une iframe).
 3. Onglet **Capabilities** / **Capacités** — cocher **uniquement** les six capacités utilisées (voir tableau).  
    Ne **pas** activer `card-buttons`, `list-actions`, `on-disable` ni d'autres capacités non utilisées (des stubs évitent l'erreur console si elles restent cochées).
 4. Onglet **API Key** — générer une clé et la copier dans `components/shared/rest-config.js` (`appKey`) pour activer le **tri automatique** (voir [Tri automatique](#tri-automatique)). **Allowed origins** : ajouter l’origine GitHub Pages du Power-Up (ex. `https://VOTRE-UTILISATEUR.github.io`) — sans cela, la fenêtre OAuth peut s’ouvrir puis l’autorisation échoue (le redirect vers `auth-return.html` est bloqué).
@@ -88,7 +88,7 @@ Le tri utilise la capacité native `list-sorters` de Trello (`sortedIds`) — **
 #### « Priorité » n'apparaît pas dans *Trier par…*
 
 1. Vérifier que `list-sorters` est coché dans [trello.com/power-ups/admin](https://trello.com/power-ups/admin) pour ce Power-Up
-2. Vérifier que l'URL du connecteur pointe vers la version déployée (`index.html` à jour)
+2. Vérifier que l'URL du connecteur pointe vers la version déployée (`connector.html` à jour)
 3. Retirer le Power-Up du tableau, rafraîchir la page, le réactiver
 4. Ouvrir le menu `…` de la **liste** (pas du tableau) → **Trier par…** — l'entrée **Priorité** est fournie par ce Power-Up
 
@@ -116,7 +116,7 @@ Lorsqu'un membre modifie la priorité d'une carte (curseurs, palier, état bloqu
 | `list-sorters` | Non (tri manuel reste indépendant) |
 | `components/shared/rest-config.js` → `appKey` | Oui — clé API de [trello.com/power-ups/admin](https://trello.com/power-ups/admin) |
 | Admin → **Allowed origins** | Oui — origine Pages (ex. `https://VOTRE-UTILISATEUR.github.io`) |
-| `index.html` → `TrelloPowerUp.initialize(…, { appKey, appName })` | Oui (automatique si `appKey` est renseigné) |
+| `connector.html` → `TrelloPowerUp.initialize(…, { appKey, appName })` | Oui (automatique si `appKey` est renseigné) |
 | Autorisation OAuth membre (`read,write`) | Oui — une fois par membre via **Paramètres de Blue List** → **Autoriser Trello** (retour OAuth : `auth-return.html`) |
 
 **Limitations**

@@ -72,7 +72,7 @@ if ($AppKey -and $AppKey -notmatch '^[a-fA-F0-9]{32}$') { throw 'AppKey invalide
 
 $host_ = "$($Owner.ToLower()).github.io"
 $pagesUrl = if ($Repo.ToLower() -eq $host_) { "https://$host_/" } else { "https://$host_/$Repo/" }
-$connectorUrl = "${pagesUrl}index.html"
+$connectorUrl = "${pagesUrl}connector.html"
 Write-Host "    Application : $AppName"
 Write-Host "    Dépôt       : $Owner/$Repo"
 Write-Host "    Site        : $pagesUrl"

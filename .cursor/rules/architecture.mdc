@@ -11,7 +11,9 @@ Static HTML/JS/CSS Power-Up — **no bundler**. Scripts load via `<script>` and 
 
 | Page | Purpose |
 |------|---------|
-| `index.html` | Power-Up connector + capability registration |
+| `index.html` | Animated landing page (hands a framed load to `connector.html`) |
+| `connector.html` | Power-Up connector + capability registration |
+| `config.html` | Install guide + deployed version |
 | `popup.html` | Card editor (priority / progrès / agent / info) |
 | `settings.html` | Board settings (statut, formula, goals, …) |
 | `profile.html` | Member preferences (`UserProfile`) |

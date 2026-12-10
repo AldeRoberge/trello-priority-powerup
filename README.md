@@ -29,7 +29,7 @@ Un Power-Up Trello pour décider quoi faire en premier : priorité urgence / imp
 Le Power-Up est un site statique (HTML/JS/CSS, aucune étape de build) hébergé sur Cloudflare (bluelist.io).
 
 1. **Forker** ce dépôt, puis dans *Settings → Pages* choisir **Source : GitHub Actions**. Chaque push sur `main` déploie le site.
-2. Sur [trello.com/power-ups/admin](https://trello.com/power-ups/admin), créer un Power-Up avec l'URL de connecteur `https://VOTRE-UTILISATEUR.github.io/trello-priority-powerup/index.html`.
+2. Sur [trello.com/power-ups/admin](https://trello.com/power-ups/admin), créer un Power-Up avec l'URL de connecteur `https://VOTRE-UTILISATEUR.github.io/trello-priority-powerup/connector.html`.
 3. Activer les capacités `card-badges`, `card-detail-badges`, `card-back-section`, `board-buttons`, `list-sorters` et `on-enable`.
 4. Ajouter le Power-Up à un tableau.
 
@@ -52,7 +52,9 @@ La suite `npm test` et `npm run verify` incluent `verify:presets`, qui nécessit
 
 | Chemin | Rôle |
 |---|---|
-| `index.html` | Connecteur du Power-Up |
+| `index.html` | Page d'accueil animée |
+| `connector.html` | Connecteur du Power-Up |
+| `config.html` | Guide d'installation et version déployée |
 | `popup.html`, `settings.html`, `profile.html`, `card-open.html` | Modals de la carte et du tableau |
 | `table.html`, `gantt.html`, `kanban.html`, `mindmap.html`, `docs.html`, `dashboard.html`, `entities.html` | Vues plein écran |
 | `components/` | Code par domaine (JS + CSS côte à côte) ; `shared/` pour le code commun |

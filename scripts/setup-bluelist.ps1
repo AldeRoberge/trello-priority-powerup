@@ -270,7 +270,7 @@ Write-Host ""
 Write-Host "Every push to main that passes the tests now deploys to https://$main. Watch it at https://github.com/$repo/actions" -ForegroundColor Green
 Write-Host ""
 Write-Host "Still to do by hand:" -ForegroundColor Yellow
-Write-Host "  - Trello Power-Up admin: set the connector URL to https://$main/index.html"
+Write-Host "  - Trello Power-Up admin: set the connector URL to https://$main/connector.html"
 Write-Host "  - Google OAuth and Microsoft Entra: add https://$main as an origin / redirect (see docs/outlook-entra-setup.md)"
 Write-Host "  - Data Worker: set the ALLOWED_ORIGINS secret to include https://$main, then: npm --prefix workers/trello-sheet-sync run deploy"
 exit 0

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!--
+             (\     /)
+             ( \___/ )
+              (='.'=)    Blue List
+              (")_(")
+-->
+<script>(function(){try{var m="font-family:'JetBrains Mono',Consolas,monospace;white-space:pre;",o=m+"color:#e08a4f;font-weight:bold;";console.log("%c             (\\     /)",m);console.log("%c             ( \\___/ )",m);console.log("%c              (='.'=)%c    Blue List",m,o);console.log('%c              (")_(")',m);}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue List</title>
+  <script src="https://p.trellocdn.com/power-up.min.js"></script>
+  <script src="./components/shared/brand.js"></script>
+  <script src="./components/shared/rest-config.js"></script>
+  <script src="./components/shared/version.js"></script>
+  <script src="./components/shared/debug-log.js"></script>
+  <script src="./components/shared/capabilities.js"></script>
+  <script src="./components/shared/view-tabs.js"></script>
+  <script src="./components/priority/priority-matrix.js"></script>
+  <script src="./components/priority/priority-ui-catalogs-member.js"></script>
+  <script src="./components/priority/priority-ui-catalogs-place.js"></script>
+  <script src="./components/priority/priority-ui-markdown-icons-link.js"></script>
+  <script src="./components/priority/priority-ui-markdown-icons-markdown.js"></script>
+  <script src="./components/priority/priority-ui-color-schemes-due-blocked.js"></script>
+  <script src="./components/priority/priority-ui-color-schemes-due-due.js"></script>
+  <script src="./components/priority/priority-ui-scoring-due.js"></script>
+  <script src="./components/priority/priority-ui-scoring-urgency.js"></script>
+  <script src="./components/priority/priority-ui-score-help.js"></script>
+  <script src="./components/priority/priority-ui-statut-field.js"></script>
+  <script src="./components/priority/priority-ui-overview-field.js"></script>
+  <script src="./components/priority/priority-ui-info-field-desc.js"></script>
+  <script src="./components/priority/priority-ui-info-field-task.js"></script>
+  <script src="./components/priority/priority-ui-info-field-place.js"></script>
+  <script src="./components/priority/priority-ui-info-field-picker.js"></script>
+  <script src="./components/priority/priority-ui-info-field-person.js"></script>
+  <script src="./components/priority/priority-ui-info-field-label.js"></script>
+  <script src="./components/priority/priority-ui-info-field-task-2.js"></script>
+  <script src="./components/priority/priority-ui-info-field-desc-2.js"></script>
+  <script src="./components/priority/priority-ui-info-field.js"></script>
+  <script src="./components/priority/priority-ui-en-attente-field.js"></script>
+  <script src="./components/priority/priority-ui-due-date-field-time.js"></script>
+  <script src="./components/priority/priority-ui-due-date-field-refresh.js"></script>
+  <script src="./components/priority/priority-ui-due-date-field.js"></script>
+  <script src="./components/priority/priority-ui-variant-mount.js"></script>
+  <script src="./components/priority/priority-ui-mini-editors-api-mount.js"></script>
+  <script src="./components/priority/priority-ui-mini-editors-api-mini-editors-gantt-popovers.js"></script>
+  <script>
+    if (!window.PriorityUI) {
+      console.error('Priority connector: priority-ui.js did not expose window.PriorityUI');
+    }
+  </script>
+  <script src="./components/priority/priority-trello-board-card-board.js"></script>
+  <script src="./components/priority/priority-trello-board-card-badge.js"></script>
+  <script src="./components/priority/priority-trello-badges-due-due.js"></script>
+  <script src="./components/priority/priority-trello-badges-due-start.js"></script>
+  <script src="./components/priority/priority-trello-sort-actions.js"></script>
+  <script src="./components/statut/statut-match.js"></script>
+  <script src="./components/statut/statut-trello.js"></script>
+  <script src="./components/shared/tab-autocomplete.js"></script>
+  <script src="./components/shared/insert-gap.js"></script>
+  <script src="./components/completion/completion-ui-master.js"></script>
+  <script src="./components/completion/completion-ui-sync.js"></script>
+  <script src="./components/completion/completion-ui-nested.js"></script>
+  <script src="./components/completion/completion-ui-suggestion.js"></script>
+  <script src="./components/completion/completion-ui-completion.js"></script>
+  <script src="./components/completion/completion-ui-selection.js"></script>
+  <script src="./components/completion/completion-ui-mount.js"></script>
+  <script src="./components/completion/completion-trello-estimate-scales-estimate.js"></script>
+  <script src="./components/completion/completion-trello-estimate-scales-complete.js"></script>
+  <script src="./components/completion/completion-trello-completion-data-completion.js"></script>
+  <script src="./components/completion/completion-trello-completion-data-completion-2.js"></script>
+  <script src="./components/goals/goals-trello.js"></script>
+  <script src="./components/shared/vvd-link.js"></script>
+  <script src="./components/agent/agent-base.js"></script>
+  <script src="./components/agent/agent-provider-provider-settings-http.js"></script>
+  <script src="./components/agent/agent-provider-highlight.js"></script>
+  <script src="./components/agent/agent-context-buildcontext-card-board-snapshot.js"></script>
+  <script src="./components/agent/agent-context-name.js"></script>
+  <script src="./components/agent/agent-context-system.js"></script>
+  <script src="./components/agent/agent-suggest-suggest-split-estimate-helpers.js"></script>
+  <script src="./components/agent/agent-suggest-suggest.js"></script>
+  <script src="./components/agent/agent-suggest-suggest-2.js"></script>
+  <script src="./components/agent/agent-chat-store.js"></script>
+  <script src="./components/agent/agent-parse-action-suggestion-normalizers-post.js"></script>
+  <script src="./components/agent/agent-parse-suggestion.js"></script>
+  <script src="./components/agent/agent-chat-turn-rewrite.js"></script>
+  <script src="./components/agent/agent-chat-turn-chatturn-primary-conversational-entry.js"></script>
+  <script src="./components/agent/agent-chat-turn-status.js"></script>
+  <script src="./components/agent/agent-chat-turn-progress.js"></script>
+  <script src="./components/agent/agent-dream-card-dream-background-consolidate.js"></script>
+  <script src="./components/agent/agent-dream-subtask.js"></script>
+  <script src="./components/agent/agent-dream-action.js"></script>
+  <script src="./components/agent/agent-actions-card.js"></script>
+  <script src="./components/agent/agent-actions-subtasks.js"></script>
+  <script src="./components/agent/agent-actions-assistant.js"></script>
+  <script src="./components/agent/agent-actions-board.js"></script>
+  <script src="./components/agent/agent-actions.js"></script>
+  <script src="./components/agent/agent-api.js"></script>
+  <script src="./components/agent/agent-memory.js"></script>
+  <script src="./components/profile/user-profile.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" />
+  <script src="./components/shared/theme.js"></script>
+  <link rel="stylesheet" href="./components/shared/trello-theme.css" />
+  <link rel="stylesheet" href="./components/shared/themes.css" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./components/shared/context-menu.css?v=ctx-key-2" />
+  <script src="./components/shared/context-menu-core-menu.js"></script>
+  <script src="./components/shared/context-menu-core-agent.js"></script>
+  <script src="./components/shared/context-menu-builders.js"></script>
+</head>
+<body>
+
+<script>
+  const IN_TRELLO = window.self !== window.top;
+
+  // This page only exists for Trello's hidden connector iframe; people get the landing page.
+  if (IN_TRELLO) {
+    initPowerUp();
+  } else {
+    window.location.replace('./');
+  }
+
+  function initPowerUp() {
+    if (window.TpDebug) TpDebug.log('index', 'powerUp.init');
+
+    function trackCapability(capabilityName, capabilityFn) {
+      return function (t, opts) {
+        if (
+          window.PowerUpCapabilities &&
+          typeof PowerUpCapabilities.markSeen === 'function' &&
+          capabilityName
+        ) {
+          PowerUpCapabilities.markSeen(t, capabilityName).catch(function () {});
+        }
+        return capabilityFn(t, opts);
+      };
+    }
+
+    function withBoardContext(capabilityFn, capabilityName) {
+      return trackCapability(capabilityName, function (t, opts) {
+        var timer =
+          window.TpDebug && TpDebug.isEnabled()
+            ? TpDebug.start('index', 'capability.' + (capabilityName || 'unknown'))
+            : null;
+        var profilePromise =
+          typeof UserProfile !== 'undefined' && typeof UserProfile.load === 'function'
+            ? UserProfile.load(t).catch(function () {
+                return null;
+              })
+            : Promise.resolve(null);
+        if (window.TpDebug && typeof TpDebug.configure === 'function') {
+          profilePromise.then(function (profile) {
+            var on =
+              profile &&
+              typeof UserProfile !== 'undefined' &&
+              typeof UserProfile.isDebugLoggingEnabled === 'function'
+                ? UserProfile.isDebugLoggingEnabled(profile)
+                : !!(profile && profile.debugLogging);
+            TpDebug.configure(!!on);
+          });
+        }
+        var preloads = [
+          PriorityTrello.preloadBoardPriorityContext(t).catch(function (err) {
+            if (window.TpDebug) TpDebug.error('index', 'priority.preload', err);
+            else console.error('Priority board context preload failed', err);
+          }),
+        ];
+        if (typeof CompletionTrello !== 'undefined' && CompletionTrello.preloadBoardCompletionContext) {
+          preloads.push(
+            CompletionTrello.preloadBoardCompletionContext(t).catch(function (err) {
+              if (window.TpDebug) TpDebug.error('index', 'completion.preload', err);
+              else console.error('Completion board context preload failed', err);
+            })
+          );
+        }
+        if (typeof GoalsTrello !== 'undefined' && GoalsTrello.preloadBoardGoalsContext) {
+          preloads.push(
+            profilePromise
+              .then(function (profile) {
+                var on =
+                  typeof UserProfile !== 'undefined' &&
+                  typeof UserProfile.isExperimentalEnabled === 'function'
+                    ? UserProfile.isExperimentalEnabled(profile, 'objectif')
+                    : false;
+                if (!on) return;
+                return GoalsTrello.preloadBoardGoalsContext(t);
+              })
+              .catch(function (err) {
+                if (window.TpDebug) TpDebug.error('index', 'goals.preload', err);
+                else console.error('Goals board context preload failed', err);
+              })
+          );
+        }
+        return Promise.all(preloads).then(function () {
+          return capabilityFn(t, opts, profilePromise);
+        }).then(
+          function (result) {
+            if (timer) timer.end({ ok: true });
+            return result;
+          },
+          function (err) {
+            if (timer) timer.fail(err);
+            throw err;
+          }
+        );
+      });
+    }
+
+    async function openPriorityPopup(t, options) {
+      // Fullscreen so the form + assistant can sit side-by-side.
+      // Use pageUrl (absolute, unsigned) — t.modal signs once; t.signUrl() double-signs.
+      // Pass card name via args so the iframe can show it immediately (reliable card context).
+      // openSection expands that section inside popup.html (priority / progress / objectif).
+      options = options || {};
+      var card = await t.card('name');
+      var cardName = card && typeof card.name === 'string' ? card.name : '';
+      var openSection = options.openSection || 'priority';
+      var args = { cardName: cardName, openSection: openSection };
+      var focusProgress = openSection === 'progress';
+      var focusObjectif = openSection === 'objectif';
+      var appName =
+        (window.PriorityBrand && typeof PriorityBrand.getAppName === 'function'
+          ? PriorityBrand.getAppName()
+          : null) ||
+        (window.PriorityRestConfig && PriorityRestConfig.appName) ||
+        'Blue List';
+      var title = focusProgress
+        ? 'Définir le progrès'
+        : focusObjectif
+          ? 'Objectif'
+          : await appTitleWithAge(t, appName);
+      if (window.TpDebug) {
+        TpDebug.log('index', 'modal.open', {
+          section: openSection,
+          hasName: !!cardName
+        });
+      }
+      return t.modal({
+        title: title,
+        url: PriorityTrello.pageUrl('./popup.html'),
+        args: args,
+        height: 1100,
+        fullscreen: true,
+        accentColor: '#22272B',
+      });
+    }
+
+    // "Blue List · mis à jour il y a …" for a title bar; the plain name when the build time is unknown.
+    function appTitleWithAge(t, appName) {
+      if (!window.BuildVersion || typeof BuildVersion.titleWithAge !== 'function') {
+        return Promise.resolve(appName);
+      }
+      var sign = function (url) { return typeof t.signUrl === 'function' ? t.signUrl(url) : url; };
+      return BuildVersion.titleWithAge(appName, sign('./build-info.json'), sign('./index.html'));
+    }
+
+    async function openCompletionPopup(t) {
+      // Progress editor lives in the priority modal (checkbox « Progrès »).
+      return openPriorityPopup(t, { openSection: 'progress' });
+    }
+
+    async function openObjectifPopup(t) {
+      return openPriorityPopup(t, { openSection: 'objectif' });
+    }
+
+    var VIEWS = { gantt: 'Gantt', table: 'Table', kanban: 'Kanban', mindmap: 'Mindmap', dashboard: 'Dashboard', docs: 'Documents' };
+    function openView(t, view, title) {
+      return t.modal({
+        title: title,
+        url: PriorityTrello.pageUrl('./' + view + '.html'),
+        fullscreen: true,
+        accentColor: '#22272B',
+      });
+    }
+    var restoreTried = false;
+    function restoreView(t) {
+      if (restoreTried) return;
+      restoreTried = true;
+      t.board('id').then(function (b) {
+        var saved = ViewTabs.lastView(b && b.id);
+        if (Object.prototype.hasOwnProperty.call(VIEWS, saved)) return openView(t, saved, VIEWS[saved]);
+      }).catch(function () {});
+    }
+
+    TrelloPowerUp.initialize({
+
+      // Face: single Priority badge (priority label + progress % when set).
+      // Project / separate progress badges are omitted on the board card face.
+      'card-badges': withBoardContext(function (t) {
+        return PriorityTrello.cardFaceBadges(t);
+      }, 'card-badges'),
+
+      // One button: mark the card complete (or reopen it). Priority itself opens via card-detail-badges.
+      // list-actions / on-disable: stubs if enabled in admin (avoids IFrameIO "not implemented").
+      'card-buttons': trackCapability('card-buttons', function (t) {
+        return t.card('dueComplete').then(
+          function (card) {
+            var done = !!(card && card.dueComplete);
+            return [
+              {
+                icon: 'https://cdn.jsdelivr.net/npm/lucide-static@0.263.0/icons/' + (done ? 'rotate-ccw' : 'check-circle-2') + '.svg',
+                text: done ? 'Rouvrir' : 'Marquer comme complété',
+                callback: function (tt) {
+                  return PriorityTrello.setCardDueComplete(tt, !done).then(function (res) {
+                    if (res && res.ok === false) {
+                      return tt.alert({ message: 'Impossible de modifier la carte (connexion Trello requise).', duration: 6, display: 'error' });
+                    }
+                  });
+                },
+              },
+            ];
+          },
+          function () {
+            return [];
+          }
+        );
+      }),
+      'list-actions': trackCapability('list-actions', function () {
+        return [];
+      }),
+      'on-disable': trackCapability('on-disable', function () {
+        // No board cleanup required; shared plugin data is left intact for re-enable.
+      }),
+
+      'card-detail-badges': withBoardContext(function (t, _opts, profilePromise) {
+        var jobs = [
+          PriorityTrello.cardDetailBadges(t, openPriorityPopup),
+          CompletionTrello.cardDetailBadges(t, openCompletionPopup),
+        ];
+        return Promise.resolve(profilePromise || null)
+          .then(function (profile) {
+            var objectifOn =
+              typeof UserProfile !== 'undefined' &&
+              typeof UserProfile.isExperimentalEnabled === 'function'
+                ? UserProfile.isExperimentalEnabled(profile, 'objectif')
+                : false;
+            if (
+              objectifOn &&
+              typeof GoalsTrello !== 'undefined' &&
+              GoalsTrello.cardDetailBadges
+            ) {
+              jobs.push(GoalsTrello.cardDetailBadges(t, openObjectifPopup));
+            }
+            return Promise.all(jobs);
+          })
+          .then(function (results) {
+            return results.reduce(function (acc, list) {
+              return acc.concat(list || []);
+            }, []);
+          });
+      }, 'card-detail-badges'),
+
+      // Opens Blue List when the card back is shown (iframe loads → modal).
+      // Enable `card-back-section` in Power-Up admin. Guard in card-open.html
+      // avoids reopen loops when pluginData refreshes the section while the modal is open.
+      'card-back-section': trackCapability('card-back-section', function (t) {
+        var appName =
+          (window.PriorityBrand && typeof PriorityBrand.getAppName === 'function'
+            ? PriorityBrand.getAppName()
+            : null) ||
+          (window.PriorityRestConfig && PriorityRestConfig.appName) ||
+          'Blue List';
+        var sectionUrl =
+          typeof t.signUrl === 'function'
+            ? t.signUrl('./card-open.html')
+            : PriorityTrello.pageUrl('./card-open.html');
+        function sectionFor(title) {
+          return {
+            title: title,
+            icon: 'https://cdn.jsdelivr.net/npm/lucide-static@0.263.0/icons/brain.svg',
+            content: {
+              type: 'iframe',
+              url: sectionUrl,
+              height: 280,
+            },
+            action: {
+              text: 'Ouvrir',
+              callback: openPriorityPopup,
+            },
+          };
+        }
+        // Header shows how long ago the app was updated (falls back to the plain name).
+        return appTitleWithAge(t, appName).then(sectionFor);
+      }),
+
+      'on-enable': trackCapability('on-enable', function(t) {
+        if (window.TpDebug) {
+          TpDebug.configureFromProfile(t).catch(function () {});
+          TpDebug.log('index', 'on-enable');
+        }
+        return PriorityTrello.preloadBoardPriorityContext(t)
+          .then(function () {
+            if (typeof StatutTrello !== 'undefined' && StatutTrello.ensureStatutSettings) {
+              return StatutTrello.ensureStatutSettings(t);
+            }
+          })
+          .then(function () {
+            return new Promise(function (resolve) {
+              t.modal({
+                title:
+                  (window.PriorityBrand && typeof PriorityBrand.getAppName === 'function'
+                    ? PriorityBrand.getAppName()
+                    : null) || 'Blue List',
+                url: PriorityTrello.pageUrl('./welcome.html'),
+                height: 520,
+                fullscreen: false,
+                accentColor: '#22272B',
+                callback: function () {
+                  resolve();
+                },
+              });
+            });
+          })
+          .then(function () {
+            if (typeof AgentMemory === 'undefined') return;
+            return AgentMemory.load(t).then(function (memory) {
+              if (!AgentMemory.needsOnboarding(memory)) return;
+              if (window.TpDebug) TpDebug.log('index', 'memory.onboarding.open');
+              return t.modal({
+                title: 'Aligner l\'assistant',
+                url: PriorityTrello.pageUrl('./memory-align.html'),
+                height: 560,
+                fullscreen: false,
+                accentColor: '#22272B',
+              });
+            });
+          });
+      }),
+
+      // Settings popup loads board context itself — do not gate the menu item on preload.
+      'board-buttons': trackCapability('board-buttons', function(t) {
+        restoreView(t);
+        function buttonsFor(label) {
+        return [
+          {
+            // Monochrome SVG — Trello recolors board-button icons; multi-color brand art
+            // becomes an opaque white square.
+            icon: 'https://cdn.jsdelivr.net/npm/lucide-static@0.263.0/icons/settings.svg',
+            text: label,
+            callback: function(t) {
+              // Same tabbed full-screen modal as the views (cogwheel at the top right of the strip).
+              return openView(t, 'settings', 'Paramètres de Blue List');
+            },
+          },
+          {
+            icon: 'https://cdn.jsdelivr.net/npm/lucide-static@0.263.0/icons/bot.svg',
+            text: 'Assistant',
+            callback: function(t) {
+              return openView(t, 'assistant', 'Assistant');
+            },
+          },
+          {
+            icon: 'https://cdn.jsdelivr.net/npm/lucide-static@0.263.0/icons/gantt-chart.svg',
+            text: 'Gantt',
+            callback: function(t) {
+              return openView(t, 'gantt', 'Gantt');
+            },
+          },
+          {
+            icon: 'https://cdn.jsdelivr.net/npm/lucide-static@0.263.0/icons/table.svg',
+            text: 'Table',
+            callback: function(t) {
+              return openView(t, 'table', 'Table');
+            },
+          },
+          {
+            icon: 'https://cdn.jsdelivr.net/npm/lucide-static@0.263.0/icons/kanban.svg',
+            text: 'Kanban',
+            callback: function(t) {
+              return openView(t, 'kanban', 'Kanban');
+            },
+          },
+          {
+            icon: 'https://cdn.jsdelivr.net/npm/lucide-static@0.263.0/icons/network.svg',
+            text: 'Mindmap',
+            callback: function(t) {
+              return openView(t, 'mindmap', 'Mindmap');
+            },
+          },
+          {
+            icon: 'https://cdn.jsdelivr.net/npm/lucide-static@0.263.0/icons/route.svg',
+            text: 'Parcours',
+            callback: function(t) {
+              return openView(t, 'journey', 'Parcours');
+            },
+          },
+          {
+            icon: 'https://cdn.jsdelivr.net/npm/lucide-static@0.263.0/icons/layout-dashboard.svg',
+            text: 'Dashboard',
+            callback: function(t) {
+              return openView(t, 'dashboard', 'Dashboard');
+            },
+          },
+          {
+            icon: 'https://cdn.jsdelivr.net/npm/lucide-static@0.263.0/icons/file-text.svg',
+            text: 'Documents',
+            callback: function(t) {
+              return openView(t, 'docs', 'Documents');
+            },
+          },
+        ];
+        }
+        // Button label shows when the deployed build was last updated, so it is
+        // obvious whether Trello is running the latest version.
+        var baseName = 'Blue List';
+        if (!window.BuildVersion || typeof BuildVersion.fetchBuiltAt !== 'function') {
+          return buttonsFor(baseName);
+        }
+        return BuildVersion.fetchBuiltAt(
+          typeof t.signUrl === 'function' ? t.signUrl('./build-info.json') : './build-info.json',
+          typeof t.signUrl === 'function' ? t.signUrl('./index.html') : './index.html'
+        )
+          .then(function (builtAt) {
+            return buttonsFor(baseName + ' · mis à jour ' + BuildVersion.relativeAgo(builtAt));
+          })
+          .catch(function () {
+            return buttonsFor(baseName);
+          });
+      }),
+
+      'list-sorters': withBoardContext(function (t) {
+        return PriorityTrello.listPrioritySorters(t);
+      }, 'list-sorters'),
+
+    }, (function () {
+      var restOpts = PriorityTrello.restClientOptions && PriorityTrello.restClientOptions();
+      return restOpts || {};
+    })());
+  }
+</script>
+</body>
+</html>

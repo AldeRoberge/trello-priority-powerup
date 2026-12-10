@@ -47,7 +47,7 @@
     var pages = pagesUrl(cfg.owner, cfg.repo);
     return {
       pagesUrl: pages,
-      connectorUrl: pages + 'index.html',
+      connectorUrl: pages + 'connector.html',
       repoUrl: 'https://github.com/' + cfg.owner + '/' + cfg.repo,
       scriptPs1Url: rawScriptUrl('setup.ps1'),
       scriptShUrl: rawScriptUrl('setup.sh'),

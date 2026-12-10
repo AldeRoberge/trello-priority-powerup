@@ -79,7 +79,7 @@ if [ "$(printf '%s' "$REPO" | tr '[:upper:]' '[:lower:]')" = "$HOST" ]; then
 else
   PAGES_URL="https://$HOST/$REPO/"
 fi
-CONNECTOR_URL="${PAGES_URL}index.html"
+CONNECTOR_URL="${PAGES_URL}connector.html"
 echo "    Application : $APP_NAME"
 echo "    Dépôt       : $OWNER/$REPO"
 echo "    Site        : $PAGES_URL"

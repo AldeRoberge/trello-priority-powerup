@@ -1,5 +1,5 @@
 /*
- * The fake Trello board: loads the Power-Up connector (/index.html) in a hidden iframe, asks it for
+ * The fake Trello board: loads the Power-Up connector (/connector.html) in a hidden iframe, asks it for
  * its capabilities (board buttons, card badges, card-back section...) and draws them the way Trello
  * does. Clicking a board button opens its view in a modal iframe; clicking a card opens the card back.
  * Test hook: window.__fakeBoardReady is true once buttons and card faces are drawn.
@@ -8,7 +8,7 @@
   'use strict';
   var connector = document.getElementById('connector');
   var CFG = TrelloPowerUp.__config;
-  var base = new URL('/index.html', location.href).href;
+  var base = new URL('/connector.html', location.href).href;
   var caps = null;
   var cards = [];
   var lists = [];
