@@ -4,6 +4,7 @@ Les plus récentes en premier. Une section par jour : `## AAAA-MM-JJ`, puis une 
 Le script `scripts/stamp-build.js` lit ce fichier au déploiement, et l'assistant s'en sert pour répondre à « quelle version ? » et « quoi de neuf ? ».
 
 ## 2026-12-10
+- Page d’essai bluelist.io/landing-lab : 10 variantes animées (cellulaire, tour, satellites, planète solarpunk, câble sous-marin avec bulles).
 - Page d’accueil : l’herbe au bas de l’écran est plus haute et ondule au vent.
 - La page d’accueil de bluelist.io montre maintenant un grand ciel bleu avec un pylône, des lignes électriques lumineuses, une tour cellulaire et un satellite.
 - La page d’accueil de bluelist.io est maintenant une courte animation (ciel bleu, herbe verte) ; le guide d’installation est à bluelist.io/config.

@@ -1,0 +1,42 @@
+/* Journey variations page: switcher, hero on the left, proofs in one row at the bottom. */
+.bl-top { align-items: center; left: 0; justify-content: space-between; gap: 6px; }
+.lab-bar { display: flex; min-width: 0; }
+.lab-dots { display: flex; gap: 3px; }
+.lab-dot {
+  font: inherit; font-size: 11px; line-height: 1; color: var(--white);
+  width: 24px; height: 24px; padding: 0; cursor: pointer;
+  background: rgba(10, 30, 90, 0.4); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 50%;
+}
+.lab-dot:hover { background: rgba(10, 30, 90, 0.7); }
+.lab-dot[aria-pressed="true"] { background: var(--white); color: #0B4FB3; border-color: var(--white); }
+.lab-dot:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+.bl-top .bl-chip-btn:first-of-type { margin-left: auto; }
+.lab-name {
+  position: fixed; top: 44px; left: 14px; z-index: 6; margin: 0;
+  font-size: 12px; letter-spacing: 0.02em; opacity: 0.8; text-shadow: 0 1px 3px rgba(0, 20, 80, 0.6);
+}
+
+.bl-btn--primary { background: linear-gradient(180deg, var(--btn-a, #6ddc3f) 0%, var(--btn-b, #2fa51d) 55%, var(--btn-c, #23901a) 100%); }
+.bl-btn--primary:hover { filter: brightness(1.12); background: linear-gradient(180deg, var(--btn-a, #6ddc3f) 0%, var(--btn-b, #2fa51d) 55%, var(--btn-c, #23901a) 100%); }
+
+main, main .bl-hero { text-align: left; align-items: flex-start; }
+main { padding-left: 7vw; padding-right: 7vw; align-items: flex-start; }
+.bl-hero { margin-top: 9vh; }
+.bl-cta { justify-content: flex-start; }
+.bl-hero h1 { font-size: clamp(34px, 6vw, 84px); }
+
+.bl-proofs {
+  position: fixed; left: 0; right: 0; bottom: 14px; margin: 0; padding: 0 14px;
+  flex-wrap: nowrap; overflow-x: auto; justify-content: center; pointer-events: auto;
+  scrollbar-width: none; z-index: 5;
+}
+.bl-proofs::-webkit-scrollbar { display: none; }
+.bl-proofs li { flex: none; white-space: nowrap; }
+@media (max-width: 1280px) { .bl-proofs { justify-content: flex-start; } }
+
+@media (max-width: 899px) {
+  main { padding-left: 20px; padding-right: 20px; align-items: center; }
+  main .bl-hero { margin-top: clamp(64px, 11vh, 110px); align-items: center; }
+  main, main .bl-hero { text-align: center; }
+  .bl-cta { justify-content: center; }
+}

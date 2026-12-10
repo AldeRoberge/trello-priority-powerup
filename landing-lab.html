@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Blue List, variations</title>
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&family=Lexend+Exa:wght@200&display=swap" />
+  <link rel="stylesheet" href="./components/landing/landing-story.css" />
+  <link rel="stylesheet" href="./components/landing/journey/journey.css" />
+</head>
+<body>
+  <canvas class="bl-layer" id="journey" aria-hidden="true"></canvas>
+
+  <div class="bl-top">
+    <nav class="lab-bar" aria-label="Variations"><div class="lab-dots" id="labDots"></div></nav>
+    <button type="button" class="bl-chip-btn" data-set-lang="fr" aria-pressed="true">FR</button>
+    <button type="button" class="bl-chip-btn" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <p class="lab-name" id="labName"></p>
+
+  <main>
+    <section class="bl-hero">
+      <h1 id="brandName">Blue List</h1>
+      <p class="bl-tag">
+        <span data-lang="fr">Vos tâches, enfin sous un ciel dégagé.</span>
+        <span data-lang="en" hidden>Your tasks, under a clear sky at last.</span>
+      </p>
+      <div class="bl-cta">
+        <a class="bl-btn bl-btn--primary" href="./config.html">
+          <span data-lang="fr">Installer</span><span data-lang="en" hidden>Install</span>
+        </a>
+        <a class="bl-btn" href="https://github.com/AldeRoberge/trello-priority-powerup" rel="noopener"><span>GitHub</span></a>
+      </div>
+    </section>
+
+    <ul class="bl-proofs">
+      <li><span data-lang="fr">Vos données dans votre Google Drive</span><span data-lang="en" hidden>Your data in your Google Drive</span></li>
+      <li><span data-lang="fr">Code source ouvert</span><span data-lang="en" hidden>Fully open source</span></li>
+      <li><span data-lang="fr">Fonctionne avec vos outils</span><span data-lang="en" hidden>Works with your existing tools</span></li>
+      <li><span data-lang="fr">Sauvegardes et exports multiples</span><span data-lang="en" hidden>Always backed up, several exports</span></li>
+      <li><span data-lang="fr">Kanban, Gantt, calendrier, mindmap</span><span data-lang="en" hidden>Kanban, Gantt, calendar, mindmap</span></li>
+    </ul>
+  </main>
+
+  <script>
+    (function () {
+      var lang = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'fr';
+      function setLang(next) {
+        document.documentElement.lang = next;
+        document.querySelectorAll('[data-lang]').forEach(function (el) { el.hidden = el.getAttribute('data-lang') !== next; });
+        document.querySelectorAll('[data-set-lang]').forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-lang') === next)); });
+      }
+      document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var next = btn.getAttribute('data-set-lang'), url = new URL(window.location.href);
+          if (next === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+          history.replaceState(null, '', url);
+          setLang(next);
+        });
+      });
+      setLang(lang);
+    })();
+  </script>
+  <script src="./components/landing/journey/journey-core.js"></script>
+  <script src="./components/landing/journey/journey-structs.js"></script>
+  <script src="./components/landing/journey/journey-world.js"></script>
+  <script src="./components/landing/journey/journey-fx.js"></script>
+  <script src="./components/landing/journey/journey-sea.js"></script>
+  <script src="./components/landing/journey/journey-themes.js"></script>
+  <script src="./components/landing/journey/journey-main.js"></script>
+</body>
+</html>
