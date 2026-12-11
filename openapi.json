@@ -1,0 +1,22 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Blue List sync Worker", "version": "1.0", "description": "Sheets, Drive and Keep sync for Blue List. All routes except /health and the webhook need the x-sync-secret header." },
+  "components": { "securitySchemes": { "syncSecret": { "type": "apiKey", "in": "header", "name": "x-sync-secret" } } },
+  "security": [{ "syncSecret": [] }],
+  "paths": {
+    "/health": { "get": { "summary": "Liveness check", "security": [], "responses": { "200": { "description": "{ ok: true }" } } } },
+    "/info": { "get": { "summary": "Sync configuration and status", "responses": { "200": { "description": "Sheet URL, columns, last sync, alerts" } } } },
+    "/config": { "put": { "summary": "Update sync configuration", "responses": { "200": { "description": "Saved" } } } },
+    "/sync": { "post": { "summary": "Run a full sync (cards, documents, Keep)", "responses": { "200": { "description": "Sync report" } } } },
+    "/documents/sync": { "post": { "summary": "Sync documents to Drive", "responses": { "200": { "description": "Sync report" } } } },
+    "/keep/sync": { "post": { "summary": "Sync Keep notes", "responses": { "200": { "description": "Sync report" } } } },
+    "/push": { "post": { "summary": "Push changes to the sheet", "responses": { "200": { "description": "Result" } } } },
+    "/tasks": { "get": { "summary": "List tasks", "responses": { "200": { "description": "Tasks" } } } },
+    "/logs": { "get": { "summary": "Recent sync log", "responses": { "200": { "description": "Log lines" } } } },
+    "/activities": { "get": { "summary": "Recent activity", "responses": { "200": { "description": "Activities" } } } },
+    "/alerts/ack": { "post": { "summary": "Acknowledge alerts", "responses": { "200": { "description": "Done" } } } },
+    "/search": { "get": { "summary": "Search cards", "responses": { "200": { "description": "Matches" } } } },
+    "/unsplash": { "get": { "summary": "Search cover photos", "responses": { "200": { "description": "Photos" } } } },
+    "/webhook/register": { "post": { "summary": "Register the Trello webhook", "responses": { "200": { "description": "Registered" } } } }
+  }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>État · Blue List</title>
+  <meta name="description" content="Version déployée et état du service de Blue List." />
+  <meta name="theme-color" content="#0B4FB3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Blue List" />
+  <meta property="og:title" content="État · Blue List" />
+  <meta property="og:description" content="Version déployée et état du service de Blue List." />
+  <meta property="og:url" content="https://bluelist.io/status" />
+  <meta property="og:image" content="https://bluelist.io/assets/notes-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="apple-touch-icon" href="./assets/notes-180.png" />
+  <link rel="stylesheet" href="./components/shared/site-page.css" />
+</head>
+<body>
+  <main class="sp-main">
+    <nav class="sp-nav"><a href="./">Blue List</a> <a href="./changelog">Nouveautés</a></nav>
+    <h1>État</h1>
+    <dl class="sp-grid" id="grid" aria-live="polite"><dt>Chargement…</dt><dd></dd></dl>
+  </main>
+  <script src="./components/shared/site-page.js"></script>
+  <script>
+    function row(grid, k, v, href) {
+      var dt = document.createElement('dt'); dt.textContent = k;
+      var dd = document.createElement('dd');
+      if (href) { var a = document.createElement('a'); a.href = href; a.textContent = v; dd.appendChild(a); } else dd.textContent = v;
+      grid.append(dt, dd);
+    }
+    SitePage.loadBuild().then(function (info) {
+      var grid = document.getElementById('grid');
+      grid.replaceChildren();
+      row(grid, 'Service', info ? 'En ligne' : 'Informations de version indisponibles');
+      if (!info) return;
+      if (info.version) row(grid, 'Version', info.version);
+      row(grid, 'Construite', SitePage.formatBuilt(info.builtAt));
+      if (info.commit) row(grid, 'Commit', info.commit, 'https://github.com/Assembly-Point/trello-priority-powerup/commit/' + info.commit);
+      if (info.runUrl) row(grid, 'Déploiement', 'Journal CI', info.runUrl);
+      row(grid, 'Interface', 'OpenAPI', './openapi.json');
+    });
+  </script>
+</body>
+</html>

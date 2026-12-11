@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nouveautés · Blue List</title>
+  <meta name="description" content="Les nouveautés de Blue List, les plus récentes en premier." />
+  <meta name="theme-color" content="#0B4FB3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Blue List" />
+  <meta property="og:title" content="Nouveautés · Blue List" />
+  <meta property="og:description" content="Les nouveautés de Blue List, les plus récentes en premier." />
+  <meta property="og:url" content="https://bluelist.io/changelog" />
+  <meta property="og:image" content="https://bluelist.io/assets/notes-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="apple-touch-icon" href="./assets/notes-180.png" />
+  <link rel="stylesheet" href="./components/shared/site-page.css" />
+</head>
+<body>
+  <main class="sp-main">
+    <nav class="sp-nav"><a href="./">Blue List</a> <a href="./status" >État</a></nav>
+    <h1>Nouveautés</h1>
+    <p class="sp-meta" id="meta" aria-live="polite">Chargement…</p>
+    <div id="releases"></div>
+  </main>
+  <script src="./components/shared/site-page.js"></script>
+  <script>
+    SitePage.loadBuild().then(function (info) {
+      var meta = document.getElementById('meta');
+      var box = document.getElementById('releases');
+      if (!info) { meta.textContent = 'Journal indisponible.'; return; }
+      meta.textContent = info.version ? 'Version ' + info.version : '';
+      if (!info.releases || !info.releases.length) { meta.textContent = 'Aucune nouveauté enregistrée.'; return; }
+      info.releases.forEach(function (r) {
+        var h = document.createElement('h2'); h.textContent = r.date; box.appendChild(h);
+        var ul = document.createElement('ul');
+        r.items.forEach(function (i) { var li = document.createElement('li'); li.textContent = i; ul.appendChild(li); });
+        box.appendChild(ul);
+      });
+    });
+  </script>
+</body>
+</html>

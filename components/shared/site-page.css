@@ -1,0 +1,18 @@
+/* Shared by the standalone public pages (changelog, status). */
+:root { color-scheme: light dark; }
+body { margin: 0; font-family: Lexend, system-ui, sans-serif; background: #f4f8ff; color: #172b4d; }
+.sp-main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+.sp-nav { display: flex; gap: 16px; margin-bottom: 24px; }
+.sp-nav a, .sp-main a { color: #0b4fb3; }
+h1 { font-weight: 400; margin: 0 0 8px; }
+h2 { font-size: 1rem; font-weight: 500; margin: 24px 0 4px; }
+ul { margin: 0; padding-left: 20px; }
+li { margin: 4px 0; overflow-wrap: anywhere; }
+.sp-meta { opacity: .7; }
+.sp-grid { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; }
+.sp-grid dt { opacity: .7; }
+.sp-grid dd { margin: 0; overflow-wrap: anywhere; }
+@media (prefers-color-scheme: dark) {
+  body { background: #101820; color: #dfe6ee; }
+  .sp-nav a, .sp-main a { color: #7db3ff; }
+}

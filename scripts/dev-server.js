@@ -110,6 +110,8 @@ function handler(req, res) {
   }
   let rel = decodeURIComponent(url.pathname);
   if (rel.endsWith('/')) rel += 'index.html';
+  // Same clean URLs as Cloudflare (html_handling): /status serves status.html.
+  else if (!path.extname(rel) && fs.existsSync(path.join(root, rel + '.html'))) rel += '.html';
   const file = path.normalize(path.join(root, rel));
   if (!file.startsWith(root) || /[\\/](\.git|\.dev-cert|node_modules)[\\/]/.test(file + path.sep)) {
     res.writeHead(403, headers);
